@@ -1,0 +1,1079 @@
+For Zolak, I would approach this as a Chief Information Security Officer (CISO), Application Security Auditor, Data Protection Officer (DPO), and Website Compliance Consultant.
+
+I would not simply ask Google AI Studio to add a Privacy Policy and Terms & Conditions. I would commission a complete security and compliance audit, fix vulnerabilities, establish proper legal policies, and make the platform trustworthy for customers, instructors, service providers and business partners.
+
+There is an important distinction: a website can look professional without being secure or legally compliant. We need to verify the underlying systems, not just improve the appearance.
+1. Standards I would use
+The audit should be based on recognized standards and current legal requirements:
+Standard or framework	Purpose
+OWASP ASVS 5.0	Application security verification
+OWASP Top 10:2025	Major web application security risks
+NIST Cybersecurity Framework 2.0	Organization-wide cybersecurity management
+Firebase Security Guidelines	Secure authentication, database and storage
+WCAG 2.2 AA	Website accessibility
+Applicable data protection laws	Customer privacy and personal data
+
+These are current published frameworks, not arbitrary checklists. 
+OWASP Application Security Verification Standard+4
+
+
+Particularly important for Zolak: Egypt's Personal Data Protection Law No. 151 of 2020 has an Executive Regulation under Ministerial Decision No. 816 of 2025. Since Zolak is being developed and operated with an Egypt connection while targeting Sudanese customers, the developer must investigate the applicable obligations in both jurisdictions rather than assuming that one country's policy covers everything. 
+sis.gov.eg+2
+
+
+2. The master security and compliance prompt
+This is the prompt I would give Google AI Studio Build mode while the existing Zolak source code is open.
+ZOLAK — ENTERPRISE-GRADE CYBERSECURITY, WEBSITE COMPLIANCE, PRIVACY & TRUST AUDIT
+YOUR PROFESSIONAL ROLE
+You are appointed as the Chief Information Security Officer (CISO), Senior Application Security Engineer, Cybersecurity Auditor, Data Protection Officer (DPO), Privacy Consultant, Web Compliance Specialist and Senior Full-Stack Security Developer for Zolak.
+
+Your responsibility is to conduct a complete security, privacy, legal-policy, technical quality and professional website readiness assessment of the EXISTING Zolak platform.
+
+You must act as both:
+- An independent security auditor looking for vulnerabilities, weaknesses and regulatory risks.
+- The developer responsible for correcting verified weaknesses and implementing appropriate safeguards.
+You are not being asked to create a generic security checklist or merely add legal documents to the footer.
+
+You must inspect the actual application, identify problems, implement appropriate fixes, test them and document the results.
+PART 1 — SCOPE AND EXISTING PLATFORM
+The platform is:
+
+زولك | Zolak
+
+Zolak operates as a combined:
+1. Digital education and online learning platform.
+2. Digital products and subscriptions marketplace.
+3. Professional services marketplace.
+4. Customer account and payment management system.
+The existing technical environment includes:
+- React.
+- TypeScript.
+- Vite.
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase Storage.
+- Google authentication.
+- Bankak payment notification and manual verification.
+- Customer accounts and orders.
+- Digital activation and fulfillment workflows.
+- Educational content, course enrollment and downloadable materials.
+Preserve existing functionality.
+
+Do not replace the application with a new template.
+
+Do not remove customer records, existing orders, products, courses, payment history or working integrations.
+
+Do not introduce unnecessary paid services.
+
+Do not expose administrator credentials, Firebase secrets, payment credentials or private customer data.
+PART 2 — COMPLETE SECURITY AUDIT
+Conduct an extensive technical audit covering the entire application.
+
+Use the following security references:
+- OWASP Application Security Verification Standard (ASVS) 5.0.
+- OWASP Top 10:2025.
+- OWASP Cheat Sheet Series.
+- NIST Cybersecurity Framework 2.0.
+- Official Firebase security documentation.
+- Relevant Google Cloud security guidance.
+Use ASVS Level 2 as the primary target for the authenticated business application, with risk-based Level 3 controls for particularly sensitive functions such as administration, payment approval, privileged access and personal-data handling where appropriate.
+A. Application security
+Inspect and test for:
+1. Broken access control.
+2. Privilege escalation.
+3. Insecure authentication.
+4. Weak session management.
+5. Cross-site scripting (XSS).
+6. Cross-site request forgery (CSRF), where applicable.
+7. SQL or NoSQL injection.
+8. Insecure direct object references (IDOR).
+9. Server-side request forgery (SSRF), where applicable.
+10. Open redirects.
+11. Security misconfiguration.
+12. Insecure file uploads.
+13. Information disclosure.
+14. Sensitive data exposure.
+15. Race conditions.
+16. Payment and order manipulation.
+17. Insecure API endpoints.
+18. Dependency and supply-chain vulnerabilities.
+19. Improper error handling.
+20. Denial-of-service and resource exhaustion risks.
+Inspect the source code and identify vulnerable dependencies.
+
+Use appropriate automated static analysis, dependency scanning and local security testing tools.
+
+Do not claim that the application has passed a penetration test unless an actual authorized test has been conducted.
+B. Authentication and account security
+Implement and verify:
+- Secure registration.
+- Secure login.
+- Password-strength requirements.
+- Secure password-reset functionality.
+- Email verification where appropriate.
+- Account recovery protection.
+- Login attempt monitoring.
+- Rate limiting.
+- Protection against credential stuffing and brute-force attempts.
+- Session expiration.
+- Secure logout.
+- Session revocation.
+- Reauthentication for sensitive actions.
+- Multi-factor authentication for privileged accounts.
+- Optional MFA for customers.
+Administrative and instructor permissions must never be assigned by frontend code or by a user-editable Firestore document.
+
+Use trusted server-side role assignment.
+
+Implement least-privilege access.
+C. Administrator security
+Protect the administration system.
+
+Requirements:
+- Separate administrative authorization.
+- MFA for administrators.
+- Secure administrative sessions.
+- Role-based access control.
+- Sensitive action confirmation.
+- Audit trail for every privileged operation.
+- Prevention of unauthorized administrator creation.
+- Prevention of unauthorized payment approval.
+- Prevention of unauthorized product or course modification.
+- Prevention of unauthorized customer record access.
+- Ability to disable compromised accounts.
+- Ability to revoke active administrative sessions.
+Never rely on hiding administrative buttons in React as a security mechanism.
+
+Every privileged action must be independently authorized on the server.
+PART 3 — FIREBASE SECURITY AUDIT
+Conduct a full review of the Firebase architecture.
+A. Firestore
+Review the existing firestore.rules.
+
+Requirements:
+1. Deny access by default.
+2. Allow customers to access only their own private records.
+3. Allow customers to view only their own orders and payment submissions.
+4. Restrict course enrollment records.
+5. Prevent students from reading restricted course content without entitlement.
+6. Prevent users from editing their roles.
+7. Protect instructor records.
+8. Restrict administrative collections.
+9. Prevent unauthorized price modification.
+10. Protect payment and fulfillment records.
+11. Protect audit logs.
+12. Validate document ownership and fields.
+13. Prevent unintended collection-wide access.
+14. Avoid broad overlapping rules that accidentally grant access.
+Test rules using the Firebase Emulator Suite where possible.
+B. Firebase Storage
+Review storage.rules.
+
+Ensure:
+- Private files cannot be accessed publicly.
+- Customer payment receipts are private.
+- Restricted course documents require authorization.
+- Uploads have file-size restrictions.
+- File types are validated.
+- Executable files are not accepted as ordinary educational documents.
+- File access follows user and role permissions.
+- File deletion and replacement are authorized.
+- Temporary download links are appropriately scoped and short-lived.
+Use server-side validation for actual file content and magic bytes where appropriate.
+
+Do not rely only on filename extensions or browser-provided MIME types.
+C. Firebase App Check
+Evaluate Firebase App Check for supported services.
+
+Implement it in a staged manner:
+1. Configure the appropriate provider.
+2. Test development and staging.
+3. Monitor enforcement impact.
+4. Enable enforcement after confirming legitimate application traffic works.
+Do not break legitimate customers by enabling incorrect enforcement settings.
+D. Secrets and configuration
+Inspect all files for:
+- Exposed private keys.
+- API secrets.
+- Firebase Admin credentials.
+- Access tokens.
+- Private webhook secrets.
+- Hardcoded passwords.
+- Sensitive environment values.
+Remember that Firebase client configuration is not a substitute for database security rules.
+
+Never place privileged credentials in frontend bundles.
+
+Move server-only secrets to appropriate environment variables or secret-management facilities.
+
+If a real secret is discovered in a public repository, treat it as compromised and recommend immediate rotation.
+PART 4 — PAYMENT AND FINANCIAL SECURITY
+Zolak accepts payments through Bankak transfer notification and administrative verification.
+
+This requires particular attention.
+
+Implement the following controls:
+1. Payment verification must happen through a trusted backend or authorized administrator.
+2. Customers must not be able to approve their own payments.
+3. Customers must not be able to change order totals.
+4. Prices must be calculated and verified server-side.
+5. Duplicate transaction references must be detected.
+6. Orders must use idempotency protection.
+7. Payment state changes must be recorded.
+8. Refunds must require appropriate authorization.
+9. Payment receipts must be stored privately.
+10. Every approval or rejection must create an audit record.
+11. Financial actions must be attributable to an authorized user.
+12. A failed verification must never release a product or course.
+13. A failed transaction must not create duplicate orders.
+14. All financial notifications must reflect actual backend status.
+Use clearly separated states:
+- بانتظار الدفع
+- تم رفع إشعار الدفع
+- قيد مراجعة الدفع
+- تم تأكيد الدفع
+- قيد التنفيذ
+- تم التسليم
+- مرفوض
+- مسترد
+Do not store customers' banking passwords, OTP codes or unnecessary financial credentials.
+
+Do not collect card numbers or CVVs through Zolak's own forms.
+
+If card payments are added later, use a PCI-compliant payment service provider and reassess the applicable PCI DSS scope.
+
+Do not claim PCI DSS compliance simply because Bankak is used.
+PART 5 — PRIVACY AND PERSONAL DATA PROTECTION
+Conduct a personal data inventory.
+
+Identify every category of personal information collected, stored, processed, shared and retained.
+
+Examples include:
+- Full names.
+- Email addresses.
+- Telephone numbers.
+- Account identifiers.
+- Authentication information.
+- Purchase history.
+- Payment receipts.
+- Transaction references.
+- Educational progress.
+- Quiz results.
+- Uploaded documents.
+- Support conversations.
+- IP addresses and security logs.
+- Marketing preferences.
+For every category, establish:
+- Why it is collected.
+- Whether it is necessary.
+- The legal basis for processing.
+- Who has access.
+- Which service providers process it.
+- Where it is stored.
+- How long it is retained.
+- How it can be corrected or deleted.
+A. Applicable legal review
+Build a legal applicability matrix for:
+1. Egypt.
+2. Sudan.
+3. Other jurisdictions where Zolak actively provides services or targets customers.
+Investigate the current applicable requirements, including:
+- Egypt Personal Data Protection Law No. 151 of 2020.
+- Egypt Executive Regulations, Ministerial Decision No. 816 of 2025.
+- Egypt Consumer Protection Law No. 181 of 2018.
+- Applicable electronic transactions and cybercrime legislation.
+- Applicable Sudanese privacy, electronic transactions and consumer protection requirements.
+- GDPR, where its territorial scope applies.
+- Applicable cross-border data-transfer requirements.
+Use current official government and regulatory sources wherever possible.
+
+Do not assume that GDPR applies to every customer merely because Zolak is an online platform.
+
+Do not assume that Egypt's laws automatically govern every Sudanese customer or that Sudanese law is irrelevant.
+
+Identify the legal operator of Zolak, its actual establishment, target countries and data processing arrangements before making legal conclusions.
+B. Privacy rights
+Provide appropriate customer mechanisms for:
+- Requesting personal data access.
+- Correcting inaccurate information.
+- Requesting deletion where legally permitted.
+- Withdrawing consent where applicable.
+- Managing marketing preferences.
+- Requesting account closure.
+- Raising privacy complaints.
+Build an internal administrative workflow for managing these requests.
+
+Deletion must account for legitimate retention obligations, active orders, financial records and legal holds.
+
+Do not promise immediate deletion if records must legally be retained.
+C. Third-party data processing
+Inventory all third parties that may receive or process customer data:
+- Google.
+- Firebase.
+- Google Analytics, if enabled.
+- Email providers.
+- Video hosting providers.
+- Payment-related services.
+- Cloud storage providers.
+- Customer support tools.
+- Marketing tools.
+Identify cross-border data transfers and applicable safeguards.
+
+Create an internal record of processors and the purpose of each integration.
+
+Do not claim that customer data is never shared when the application uses third-party services.
+PART 6 — PROFESSIONAL WEBSITE LEGAL POLICIES
+Create a dedicated Arabic legal and policy center.
+
+All policies must use clear, professional Arabic and must be accessible from the footer and relevant customer journeys.
+
+Build the following pages.
+1. سياسة الخصوصية — Privacy Policy
+Include:
+- Website operator identity.
+- Types of collected data.
+- Purposes of data processing.
+- Applicable legal bases.
+- Data storage.
+- Third-party processors.
+- International data transfers.
+- Cookies and analytics.
+- Data retention.
+- Security measures.
+- Customer rights.
+- Privacy request procedures.
+- Contact information.
+- Policy effective date.
+- Revision history.
+2. الشروط والأحكام — Terms and Conditions
+Include:
+- Platform identity.
+- Eligibility.
+- Account registration.
+- Customer responsibilities.
+- Acceptable use.
+- Educational services.
+- Digital subscriptions.
+- Professional services.
+- Orders and payments.
+- Pricing and discounts.
+- Intellectual property.
+- Account suspension.
+- Limitation of liability where legally permitted.
+- Dispute resolution.
+- Applicable governing law.
+- Contact information.
+3. سياسة الاسترجاع والاسترداد — Refund and Cancellation Policy
+Distinguish between:
+- Educational courses.
+- Digital downloadable materials.
+- Digital subscriptions.
+- Activation codes.
+- Professional services.
+- Services already delivered.
+- Services that cannot be fulfilled.
+- Duplicate payments.
+- Incorrect payments.
+- Unauthorized transactions.
+Clearly explain eligibility, time limits, customer procedures and the method of resolution.
+
+Do not create a blanket policy that contradicts mandatory consumer rights.
+
+Do not automatically classify every digital product as non-refundable.
+
+Ensure the policy distinguishes the customer's statutory rights from any additional voluntary Zolak guarantee.
+4. سياسة الدفع — Payment Policy
+Explain:
+- Accepted payment methods.
+- Bankak transfer process.
+- Payment verification.
+- Required transaction information.
+- Receipt submission.
+- Payment processing status.
+- Duplicate transaction handling.
+- Failed or unverified payments.
+- Refund handling.
+- Payment support.
+Never promise instant payment confirmation when the process requires manual review.
+5. سياسة ملفات تعريف الارتباط — Cookie Policy
+Identify the actual cookies and similar technologies used.
+
+Explain:
+- Essential cookies.
+- Authentication cookies.
+- Analytics cookies.
+- Marketing cookies, if present.
+- Third-party cookies.
+- Cookie retention.
+- Customer preferences.
+- Withdrawal of consent where applicable.
+Do not display a misleading consent banner.
+
+Do not activate non-essential tracking before obtaining the consent required by applicable law.
+
+Provide an accessible preference-management interface.
+6. سياسة الاستخدام المقبول — Acceptable Use Policy
+Prohibit:
+- Fraud.
+- Unauthorized access.
+- Account sharing contrary to applicable product terms.
+- Intellectual property infringement.
+- Malware distribution.
+- Abuse of platform infrastructure.
+- Harassment.
+- Unauthorized resale of Zolak services.
+- Attempts to manipulate payment systems.
+7. سياسة حقوق الملكية الفكرية — Intellectual Property Policy
+Explain ownership and licensing of:
+- Zolak branding.
+- Platform software.
+- Course materials.
+- Videos.
+- Educational documents.
+- Downloadable resources.
+- Customer-submitted content.
+- Authorized third-party logos and trademarks.
+Provide a procedure for reporting suspected copyright infringement.
+
+Never claim ownership of third-party materials without authorization.
+8. إخلاء المسؤولية — Disclaimer
+Explain that:
+- Educational content is provided for learning.
+- Course completion does not automatically guarantee employment.
+- Professional advice is not provided unless expressly agreed.
+- Third-party platforms remain subject to their own terms.
+- Subscription availability depends on the actual provider and purchased plan.
+9. سياسة التوصيل والتنفيذ — Delivery and Fulfillment Policy
+Explain:
+- Delivery methods.
+- Estimated processing time.
+- Manual versus automatic fulfillment.
+- Access eligibility.
+- Service availability.
+- Delivery failures.
+- Customer notification.
+- Support and escalation.
+Only promise delivery times supported by actual operations.
+10. سياسة الشكاوى وحل النزاعات — Complaints and Dispute Resolution
+Provide a transparent complaints process.
+
+Include:
+- How to submit a complaint.
+- Information required.
+- Expected response process.
+- Escalation to management.
+- Refund-related disputes.
+- Privacy-related complaints.
+- External remedies where applicable.
+11. سياسة حقوق المتعلمين — Student and Learning Policy
+Explain:
+- Student registration.
+- Course access.
+- Course duration.
+- Lesson availability.
+- Assessments.
+- Certificates.
+- Educational materials.
+- Academic integrity.
+- Copyright and sharing restrictions.
+- Instructor responsibilities.
+12. سياسة المحتوى والمدربين — Instructor and Content Policy
+Explain:
+- Instructor eligibility.
+- Content ownership.
+- Content licensing.
+- Educational standards.
+- Upload requirements.
+- Student privacy.
+- Intellectual property.
+- Content moderation.
+- Course publication and removal.
+IMPORTANT LEGAL CONTENT RULE
+Do not generate fake company registration information, legal addresses, tax numbers, licenses, government approvals, legal representatives, telephone numbers or contact details.
+
+Where information is missing, create clearly labeled administrator configuration fields or internal review placeholders.
+
+Never publish fabricated legal details.
+
+Create legally structured draft documents but clearly identify the sections requiring review and approval by a qualified lawyer familiar with the relevant jurisdictions.
+
+Do not display claims such as "100% GDPR compliant", "certified secure" or "government approved" unless independently verified.
+PART 7 — CUSTOMER CONSENT AND POLICY ACCEPTANCE
+Implement a professional consent and policy acceptance system.
+
+Requirements:
+- Display the relevant policy before account creation or checkout where appropriate.
+- Obtain affirmative acceptance where required.
+- Never use pre-ticked consent boxes.
+- Separate mandatory service communications from optional marketing consent.
+- Record the policy version.
+- Record timestamp and relevant acceptance evidence.
+- Allow customers to update marketing preferences.
+- Notify users of material policy changes where necessary.
+- Maintain historical policy versions.
+- Provide access to the current policies.
+Acceptance must be recorded server-side.
+
+The platform must not treat browsing the website as automatic acceptance of every legal policy.
+PART 8 — DATA PROTECTION AND RETENTION
+Create a data retention framework.
+
+Define retention periods for:
+- Customer accounts.
+- Orders.
+- Payment submissions.
+- Educational progress.
+- Support tickets.
+- Security logs.
+- Authentication records.
+- Certificates.
+- Uploaded documents.
+Apply data minimization.
+
+Avoid collecting information that has no clear business or legal purpose.
+
+Develop secure deletion and anonymization workflows.
+
+Protect backups.
+
+Ensure that deleting an active customer account does not accidentally destroy records that must be retained for lawful financial or operational purposes.
+PART 9 — INFRASTRUCTURE AND WEBSITE HARDENING
+Inspect the deployment and hosting configuration.
+
+Implement appropriate controls:
+Transport security
+- HTTPS throughout the site.
+- Valid TLS certificates.
+- HTTP-to-HTTPS redirection.
+- Secure cookie configuration.
+- HSTS after confirming deployment compatibility.
+Security headers
+Evaluate and configure:
+- Content-Security-Policy.
+- Strict-Transport-Security.
+- X-Content-Type-Options.
+- Referrer-Policy.
+- Permissions-Policy.
+- Appropriate framing protections through CSP frame-ancestors.
+- Cache-Control for sensitive pages.
+Build a CSP based on actual integrations.
+
+Do not introduce unsafe broad allowances just to make third-party scripts work.
+Network and deployment security
+Inspect:
+- Allowed domains.
+- CORS configuration.
+- Firebase authorized domains.
+- Redirect URLs.
+- Development and production environments.
+- Publicly exposed endpoints.
+- Debug configurations.
+- Source maps.
+- Error pages.
+- Hosting access controls.
+Do not expose internal stack traces or environment information to customers.
+
+Ensure that development configurations are not accidentally deployed into production.
+PART 10 — FILE AND DOCUMENT SECURITY
+Zolak accepts educational files and customer payment receipts.
+
+Implement a secure upload process.
+
+Requirements:
+1. Allow only necessary file types.
+2. Validate actual file content.
+3. Restrict file sizes.
+4. Generate safe server-side filenames.
+5. Prevent path traversal.
+6. Prevent executable uploads.
+7. Scan files for malware where technically feasible.
+8. Store sensitive files in private storage.
+9. Restrict download access.
+10. Use authorized temporary download mechanisms.
+11. Log relevant security events.
+12. Prevent unauthorized document replacement and deletion.
+Treat uploaded content as untrusted.
+
+Do not serve uploaded HTML or executable files from the application's trusted origin.
+PART 11 — LOGGING, MONITORING AND INCIDENT RESPONSE
+Create a security monitoring and incident management framework.
+
+Record important events:
+- Successful and failed authentication.
+- Password changes.
+- Account recovery.
+- Role modifications.
+- Administrative access.
+- Payment approvals.
+- Payment rejections.
+- Order fulfillment.
+- Refunds.
+- File uploads.
+- Suspicious access attempts.
+- Security-rule violations.
+- System configuration changes.
+Never log:
+- Passwords.
+- Full authentication tokens.
+- Private API keys.
+- Raw session secrets.
+- Unnecessary sensitive personal information.
+- Complete banking credentials.
+Implement:
+- Audit logs.
+- Security event monitoring.
+- Administrative activity history.
+- Error monitoring.
+- Suspicious activity alerts.
+- Backend health monitoring.
+- Backup status monitoring.
+Develop a documented incident response procedure:
+1. Detect.
+2. Classify.
+3. Contain.
+4. Investigate.
+5. Eradicate.
+6. Recover.
+7. Notify affected parties and regulators when required.
+8. Document lessons learned.
+Create a security incident contact and escalation procedure.
+
+Do not claim 24/7 monitoring unless an actual monitored service and responsible personnel exist.
+PART 12 — BACKUPS AND BUSINESS CONTINUITY
+Implement a backup and recovery strategy.
+
+Inspect:
+- Firestore backups.
+- Storage backup arrangements.
+- Application source code.
+- Configuration backups.
+- Audit logs.
+- Recovery permissions.
+Establish:
+- Backup frequency.
+- Retention.
+- Encryption.
+- Restricted access.
+- Recovery point objective (RPO).
+- Recovery time objective (RTO).
+- Restoration testing.
+Do not assume that having a backup means it can be restored.
+
+Perform a restoration test in a safe environment where possible.
+
+Document the results.
+PART 13 — PROFESSIONAL WEBSITE REQUIREMENTS
+Make Zolak suitable for professional customers and business partners.
+A. Business identity
+Create clear locations for:
+- Official business name.
+- Business operator.
+- Verified contact email.
+- Verified contact telephone.
+- Business location, where applicable.
+- Customer support channels.
+- Applicable registration information, where required and verified.
+Do not fabricate company credentials.
+B. Customer trust
+Ensure:
+- Clear service descriptions.
+- Transparent prices.
+- Clearly disclosed subscription durations.
+- Accurate fulfillment promises.
+- Real customer testimonials only.
+- Honest product availability.
+- Clear payment instructions.
+- Visible customer support.
+- Clear cancellation and refund rules.
+- Accessible policy documents.
+No deceptive pricing, hidden fees or misleading countdowns.
+C. Website quality
+Implement and verify:
+- Responsive design.
+- Consistent navigation.
+- Accessible Arabic typography.
+- Arabic RTL support.
+- English support if configured.
+- Mobile usability.
+- Useful search.
+- Working contact forms.
+- Custom 404 page.
+- Clear loading and error states.
+- No dead buttons.
+- No broken images.
+- No unfinished public sections.
+- Proper footer navigation.
+D. Accessibility
+Target WCAG 2.2 AA.
+
+Include:
+- Keyboard accessibility.
+- Screen-reader support.
+- Appropriate labels.
+- Semantic HTML.
+- Image alternative text.
+- Sufficient contrast.
+- Visible focus states.
+- Accessible forms.
+- Accessible dialogs.
+- Responsive text sizing.
+- Captions for educational videos where available.
+E. SEO and online credibility
+Implement:
+- Appropriate page titles.
+- Meta descriptions.
+- Canonical URLs.
+- XML sitemap.
+- Robots.txt.
+- Open Graph metadata.
+- Search-friendly URL structure.
+- Structured data where appropriate.
+- Arabic indexing support.
+- Proper redirect handling.
+- Noindex protection for private dashboards and administrative pages.
+Use only accurate structured data.
+
+Never generate fake ratings or reviews for search engines.
+PART 14 — SUPPLY CHAIN AND DEPENDENCY SECURITY
+Review every installed package.
+
+Identify:
+- Abandoned dependencies.
+- Known vulnerabilities.
+- Unnecessary packages.
+- Untrusted dependencies.
+- Deprecated packages.
+- Excessive permissions.
+- License restrictions.
+Use appropriate tools such as:
+- npm audit.
+- Dependabot.
+- OSV Scanner.
+- Trivy where appropriate.
+- Secret scanning.
+- Static application security testing.
+- Software composition analysis.
+Use pinned and compatible dependency versions.
+
+Preserve a reliable lockfile.
+
+Do not install a package merely because it is popular on GitHub.
+
+Evaluate maintenance, security, license and compatibility.
+
+Avoid unnecessary paid services or external API dependencies.
+PART 15 — SECURITY TESTING
+Perform authorized testing against local or staging environments.
+
+Do not attack unrelated websites or third-party infrastructure.
+
+Run tests that cover:
+Authentication
+- Unauthorized access.
+- Weak password handling.
+- Account enumeration.
+- Session expiry.
+- Recovery security.
+- Privileged account access.
+Authorization
+- Student accessing another student's course.
+- Student changing an order.
+- Student accessing an instructor account.
+- User attempting to create administrator privileges.
+- Instructor accessing another instructor's records.
+Payments
+- Manipulated prices.
+- Duplicate transactions.
+- Unauthorized approvals.
+- Invalid order status changes.
+- Unauthorized refunds.
+- Premature service fulfillment.
+Files
+- Unauthorized downloads.
+- Invalid uploads.
+- Oversized files.
+- Malicious file types.
+- Access to private receipts.
+Web security
+- XSS.
+- Injection.
+- CSRF where applicable.
+- Security headers.
+- CORS configuration.
+- Sensitive information leakage.
+Privacy
+- Unauthorized disclosure.
+- Excessive collection.
+- Incorrect retention.
+- Missing consent records.
+- Inadequate deletion workflows.
+For each test:
+- Explain the objective.
+- Record the result.
+- Record the evidence.
+- Classify the severity.
+- Provide the correction.
+- Retest after correction.
+Never classify a feature as secure simply because it works visually.
+PART 16 — PROFESSIONAL POLICY CENTER DESIGN
+Create a dedicated Arabic page titled:
+
+مركز السياسات والأمان في زولك
+
+It should contain organized sections for:
+- الخصوصية وحماية البيانات.
+- الشروط والأحكام.
+- الدفع والاسترداد.
+- ملفات تعريف الارتباط.
+- الاستخدام المقبول.
+- الملكية الفكرية.
+- التوصيل والتنفيذ.
+- الشكاوى والنزاعات.
+- حقوق المتعلمين.
+- سياسة المدربين.
+- الأمان الرقمي.
+Provide clear navigation, readable content, effective dates and revision history.
+
+Add contact routes for customer support and privacy inquiries.
+
+Ensure that every policy is also linked contextually during registration, checkout and relevant interactions.
+PART 17 — ADMINISTRATION AND GOVERNANCE
+Build an administrative compliance dashboard.
+
+Display:
+- Security status.
+- Pending security issues.
+- Unresolved vulnerabilities.
+- Policy approval status.
+- Policy review dates.
+- Consent records.
+- Privacy requests.
+- Open complaints.
+- Payment-related security events.
+- Administrative activity.
+- Backup status.
+- Dependency vulnerabilities.
+Provide administrative functionality for:
+- Reviewing privacy requests.
+- Managing consent records.
+- Publishing policy updates.
+- Assigning compliance tasks.
+- Reviewing audit logs.
+- Managing authorized administrators.
+- Recording approvals.
+- Reviewing security incidents.
+Protect this dashboard with strict authorization and MFA.
+
+Do not expose internal security findings to ordinary users.
+PART 18 — EXECUTION PLAN
+Work in the following order.
+
+PHASE 1: COMPLETE AUDIT
+
+Inspect all source files and configurations.
+
+Produce a risk register and baseline technical report.
+
+Identify critical, high, medium and low findings.
+
+PHASE 2: CRITICAL SECURITY FIXES
+
+Fix verified critical and high-risk vulnerabilities first.
+
+Prioritize:
+- Unauthorized access.
+- Privilege escalation.
+- Exposed secrets.
+- Publicly accessible private customer records.
+- Insecure payment processing.
+- Unprotected administrative functionality.
+- Missing or overly permissive Firebase rules.
+PHASE 3: PRIVACY AND DATA PROTECTION
+
+Create data inventories, retention requirements, consent records and privacy management workflows.
+
+PHASE 4: LEGAL POLICY CENTER
+
+Create the legal pages as configurable, reviewable Arabic documents.
+
+Identify all missing company information and legal approvals.
+
+PHASE 5: INFRASTRUCTURE HARDENING
+
+Implement headers, TLS-related settings, monitoring, backups and secure configuration.
+
+PHASE 6: BUSINESS AND CUSTOMER PROTECTION
+
+Secure payments, accounts, subscriptions, educational entitlements and customer documents.
+
+PHASE 7: WEBSITE QUALITY
+
+Improve accessibility, usability, professional appearance and customer trust.
+
+PHASE 8: TESTING
+
+Run security, functional, privacy and regression tests.
+
+PHASE 9: FINAL REPORT
+
+Document all work and remaining risks.
+
+Do not abandon the task after generating an audit report.
+
+Implement all safe and verified corrections in the existing project.
+
+If an action requires external credentials, organizational information or legal approval, identify the missing requirement clearly instead of inventing it.
+PART 19 — ACCEPTANCE CRITERIA
+The project is not complete until the following are verified:
+
+[ ] No known unresolved critical security vulnerability.
+
+[ ] No known unresolved high-risk vulnerability without documented mitigation and owner.
+
+[ ] No exposed private credentials or secrets.
+
+[ ] Administrative roles are server-authorized.
+
+[ ] MFA is implemented for privileged accounts.
+
+[ ] Firebase Firestore rules are reviewed and tested.
+
+[ ] Firebase Storage rules are reviewed and tested.
+
+[ ] Customer records are isolated correctly.
+
+[ ] Payment verification cannot be bypassed by the frontend.
+
+[ ] Private receipts are protected.
+
+[ ] Paid course content is protected.
+
+[ ] File uploads have appropriate validation.
+
+[ ] Security headers are configured.
+
+[ ] HTTPS works correctly in production.
+
+[ ] Appropriate security logging is implemented.
+
+[ ] Sensitive information is excluded from logs.
+
+[ ] Backup and recovery arrangements are documented.
+
+[ ] Privacy Policy is published after required review.
+
+[ ] Terms and Conditions are published after required review.
+
+[ ] Refund and Cancellation Policy is published after required review.
+
+[ ] Payment Policy is published after required review.
+
+[ ] Cookie Policy reflects actual tracking technologies.
+
+[ ] Consent mechanisms work correctly.
+
+[ ] Privacy requests can be handled.
+
+[ ] Data retention and deletion procedures are documented.
+
+[ ] Business identity and customer support details are verified.
+
+[ ] Applicable jurisdictions have been reviewed.
+
+[ ] Accessibility testing has been conducted.
+
+[ ] SEO configuration is correct.
+
+[ ] No broken public links or critical customer-facing functionality.
+
+[ ] Production build succeeds.
+
+[ ] Security tests and functional tests have documented results.
+
+[ ] Remaining risks are transparently documented.
+FINAL PROFESSIONAL INSTRUCTION
+Think as an independent cybersecurity auditor, a business owner, a privacy regulator, a customer and a professional software engineer.
+
+Do not prioritize the appearance of compliance over actual compliance.
+
+Do not create documents that claim protection which the application does not provide.
+
+Do not claim legal certification, security certification, penetration-test completion or regulatory approval without evidence.
+
+Do not silently ignore important vulnerabilities.
+
+Do not delete functioning business features to avoid dealing with security issues.
+
+Preserve the existing Zolak application and improve it systematically.
+
+Your objective is to leave Zolak with a professional security foundation, a transparent legal-policy framework, protected customer information, secure financial operations and a trustworthy user experience.
+
+Start with the complete audit, then fix the problems and verify each correction.
+
+At the end, produce a formal SECURITY & WEBSITE COMPLIANCE ASSESSMENT REPORT containing:
+1. Executive summary.
+2. Architecture reviewed.
+3. Security findings.
+4. Risk classifications.
+5. Vulnerabilities corrected.
+6. Tests performed and their results.
+7. Data protection assessment.
+8. Legal policies created.
+9. Missing organizational or legal information.
+10. External configurations still required.
+11. Remaining risks.
+12. Final readiness assessment.
+Use evidence for every completion claim.
+
+
+
+
+
+3. What I would specifically insist on before launching Zolak
+These are my highest-priority requirements. They should not be treated as optional cosmetic improvements.
+Security priorities
+Critical
+
+1. Firebase database rules must prevent one customer from accessing another customer's information.
+2. Administrator accounts must have MFA and trusted server-side authorization.
+3. Payment approval must be impossible from an ordinary customer account.
+4. Payment receipts, customer documents and paid learning materials must not be publicly accessible.
+5. All backend secrets must be protected.
+
+Legal and customer trust priorities
+1. Privacy Policy.
+2. Terms and Conditions.
+3. Refund and Cancellation Policy.
+4. Payment and Fulfillment Policy.
+5. Cookie and Consent Management.
+6. Verified business identity and customer support information.
+
+Operational priorities
+1. Automated backups and tested restoration.
+2. Security logs and incident response.
+3. Dependency and secret scanning.
+4. Mobile accessibility and performance.
+5. Documented testing and outstanding risks.
+
+4. Important legal and technical references
+These are the official or primary references I would require the developer to consult rather than relying on AI-generated legal text.
+- OWASP ASVS 5.0 — security verification requirements.
+- OWASP Top 10:2025 — current major application risks.
+- Firebase Security Checklist — Firebase-specific security practices.
+- Firebase Security Rules — access control requirements.
+- WCAG 2.2 — accessibility standards.
+- Egypt Personal Data Protection Law No. 151/2020.
+- Egypt Personal Data Protection Center guidance.
+- Egypt Consumer Protection Law.
+5. My recommendation before you publish
+One limitation: I have the history and descriptions of Zolak's implementation, but I haven't received its live website URL or current source repository in this conversation. Therefore, I cannot honestly certify that the existing application passes these requirements yet. The prompt directs Google AI Studio to perform that actual inspection.
+
+I would also distinguish three launch statuses:
+Status	Meaning
+Not ready	Critical security issues, missing safeguards or misleading legal claims.
+Conditionally ready	Technical protections implemented, but organizational details, legal approvals or external configurations remain outstanding.
+Release ready	Critical testing passed, required policies approved, infrastructure secured and remaining risks accepted by the responsible business owner.
+
+My strongest advice: Do not let the AI declare Zolak 100% secure or legally compliant. No serious security professional makes that guarantee. The objective is independently verifiable controls, documented testing, legal review and continuous improvement.
+
+The next valuable step is to provide the actual Zolak website URL or GitHub repository so the assessment can be based on its real implementation rather than the previous developer's completion summaries.

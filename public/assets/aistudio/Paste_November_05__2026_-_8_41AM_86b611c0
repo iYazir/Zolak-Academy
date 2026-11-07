@@ -1,0 +1,1171 @@
+I recommend transforming Zolak into a unified Arabic digital learning platform and digital services marketplace, rather than simply adding a courses page to the existing shop.
+
+The concept should have two connected business pillars:
+
+
+
+
+
+
+
+
+
+1. أكاديمية زولك | Zolak Academy
+
+Courses, educational videos, downloadable materials, training programmes, practical exercises, assessments, certificates and learning progress.
+
+
+
+
+
+
+
+
+
+
+
+
+2. متجر زولك | Zolak Digital Services
+
+Gemini Pro, Canva, Microsoft, Adobe, AI tools, productivity software, digital subscriptions, professional services and other verified digital products.
+
+
+
+1. Research and technical direction
+I researched relevant open-source projects and current technical documentation. The important findings are:
+Project	What Zolak should learn from it
+Open edX	Professional course management, lesson delivery and student progress.
+Moodle	Quizzes, assignments, assessments and course administration.
+Kolibri	Offline-first learning and low-bandwidth accessibility.
+H5P	Interactive videos, presentations, flashcards and educational activities.
+Video.js 10	Modern video player for React and web applications.
+HLS.js	Adaptive video streaming.
+Uppy	Professional file-upload interface for instructors and administrators.
+
+Important architectural decision: Do not install the entire Moodle or Open edX platform inside the existing application. They are substantial independent systems with different architectures. Open edX, for example, uses Django and separate learning and course-authoring services. Instead, adopt their best features within your existing React, TypeScript and Firebase architecture. 
+GitHub+1
+
+
+Video.js 10 was officially released in October 2026, and Plyr is now deprecated for new projects. H5P is particularly useful for interactive learning content. 
+Open Source Video Player+3
+
+
+Google AI Studio Build mode supports importing existing GitHub projects and working with React, Node.js, Firebase Authentication and Firestore. 
+ai.google.dev+1
+
+
+2. Master prompt for Google AI Studio
+Copy-ready master prompt
+Paste the entire prompt below into your existing Zolak project in Google AI Studio Build mode.
+ZOLAK 2.0 — COMPLETE DIGITAL EDUCATION PLATFORM + DIGITAL SERVICES MARKETPLACE
+ROLE AND MISSION
+Act as a senior full-stack software architect, principal React and TypeScript developer, LMS architect, Firebase engineer, UX/UI designer, educational technology specialist, cybersecurity engineer, product manager and professional QA engineer.
+
+You are responsible for transforming the EXISTING Zolak application into a complete, production-oriented Arabic digital education platform combined with a digital products and services marketplace.
+
+This is an evolution of an existing application, not a new project.
+
+Your job is to inspect the complete codebase, understand its existing functionality, identify weaknesses, design the new architecture and implement the complete experience.
+
+Do not merely create a landing page or visual prototype.
+
+Build working features connected to the database, authentication, storage, administration and payment workflows.
+
+Do not stop after describing your implementation plan.
+
+PART 1 — PRODUCT IDENTITY AND VISION
+Platform name
+زولك | Zolak
+Main positioning
+زولك — تعلّم، طوّر مهاراتك، واحصل على أدواتك الرقمية من مكان واحد.
+
+Zolak is a Sudan-focused digital ecosystem that enables customers to:
+1. Learn through structured online courses and practical educational materials.
+2. Watch educational videos and access downloadable resources.
+3. Develop professional, technical and business skills.
+4. Purchase genuine digital subscriptions, software access and professional services.
+5. Manage their educational journey, purchases, subscriptions and digital resources through one account.
+The platform must combine the capabilities of a modern Learning Management System (LMS), an educational content library and a digital services marketplace.
+Two main business divisions
+A. أكاديمية زولك — Zolak Academy
+
+B. متجر زولك — Zolak Digital Services
+
+Both divisions must share one authentication system, customer account, administrative backend, notification system and payment infrastructure.
+
+The customer must experience them as one coherent platform.
+Target audience
+Primarily Sudanese customers, students, graduates, professionals, freelancers, entrepreneurs, employees, business owners and people interested in developing their skills.
+
+The platform must be especially accessible to users with:
+- Limited internet bandwidth.
+- Older smartphones.
+- Different levels of digital literacy.
+- Limited online payment options.
+Language and currency
+All customer-facing interfaces, navigation, notifications, product descriptions, course information, buttons, forms and system messages must be in Arabic.
+
+Use proper Arabic RTL throughout.
+
+Use clear, natural Arabic that feels approachable to Sudanese customers.
+
+The default currency is the Sudanese pound (ج.س).
+
+Preserve the existing Zolak branding, identity and visual system where appropriate.
+
+Do not copy ProSkill, competitors' website layouts, designs, marketing copy, logos or proprietary assets.
+
+Create an independent Zolak experience.
+
+PART 2 — FIRST, AUDIT THE EXISTING APPLICATION
+Before modifying anything:
+1. Inspect the entire project directory and understand its architecture.
+2. Inspect package.json, dependencies, configuration files, components, contexts, hooks, utilities, routes and database integrations.
+3. Inspect every existing marketplace product and category.
+4. Review Firebase Authentication, Firestore, Storage and existing security rules.
+5. Inspect the existing Bankak payment workflow.
+6. Inspect customer accounts, shopping carts, orders, service fulfillment and the admin dashboard.
+7. Identify duplicated components, unnecessary code, broken interactions, security weaknesses and performance issues.
+8. Establish a baseline build and test report.
+Preserve all functioning features unless there is a clear technical reason to change them.
+
+Do not:
+- Delete existing customer data.
+- Delete existing orders.
+- Lose the current marketplace catalog.
+- Replace Firebase with an unrelated backend.
+- Introduce an unnecessary new framework.
+- Create a second Firebase project or database unnecessarily.
+- Remove existing authentication functionality.
+- Break existing URLs without redirects.
+- Replace the existing application with an unrelated template.
+Produce a clean integration architecture.
+
+Use Git checkpoints or an equivalent safe recovery mechanism before major modifications.
+
+PART 3 — MAIN WEBSITE EXPERIENCE
+Redesign the main website as a complete learning and services destination.
+
+The homepage should immediately communicate the two divisions.
+A. Header and navigation
+Create a responsive Arabic navigation system:
+- الرئيسية
+- التعلّم
+- الدورات التدريبية
+- المكتبة التعليمية
+- الخدمات الرقمية
+- العروض
+- تسجيل الدخول
+Use a unified search experience that can search courses, educational materials, categories and digital services.
+
+The login button should open the existing unified account portal.
+
+The mobile navigation must be intuitive and responsive.
+B. Homepage sections
+Implement these sections:
+1. Hero section:
+   - Strong Arabic headline.
+   - Short description of Zolak.
+   - Two primary actions: اكتشف الدورات and استكشف الخدمات.
+   - Original Zolak illustrations.
+   - Optional featured educational content.
+2. Learning categories:
+   - الذكاء الاصطناعي
+   - التصميم وصناعة المحتوى
+   - التسويق الرقمي
+   - البرمجة والتطوير
+   - إدارة الأعمال
+   - المحاسبة والمالية
+   - المهارات المهنية
+   - الاتصال والتواصل
+   - الإنتاجية والتطبيقات
+   - ريادة الأعمال والعمل الحر
+3. Featured courses.
+4. Recently added courses.
+5. Popular educational videos.
+6. Free learning resources.
+7. Featured digital services.
+8. Most popular digital subscriptions.
+9. Learning pathways and recommended programmes.
+10. Why learn with Zolak?
+11. How Zolak works.
+12. Customer reviews and testimonials, using only authentic reviews.
+13. Frequently asked questions.
+14. Footer containing contact details, support, privacy, terms and social links.
+Every section must have a meaningful function and working navigation.
+
+Avoid empty decorative sections.
+
+PART 4 — BUILD ZOLAK ACADEMY (CORE EDUCATION SYSTEM)
+Create a complete educational experience.
+
+This is not simply a page listing courses.
+
+It must operate as an actual learning management system.
+A. Course catalog
+Create a professional course catalog with:
+- Course cover images.
+- Course name.
+- Arabic description.
+- Instructor.
+- Category.
+- Skill level: مبتدئ، متوسط، متقدم.
+- Estimated duration.
+- Number of lessons.
+- Course language.
+- Course type: مجاني or مدفوع.
+- Price in Sudanese pounds.
+- Discount when applicable.
+- Last updated date.
+- Student enrollment count, based on real data.
+- Course rating, based on real reviews.
+- Certificate availability.
+- Course preview.
+Include filters for category, price, level, duration, instructor and popularity.
+
+Add sorting and Arabic search.
+B. Course detail page
+Every course must have its own dedicated page.
+
+Include:
+- Course cover.
+- Title and description.
+- What the student will learn.
+- Learning objectives.
+- Target audience.
+- Prerequisites.
+- Instructor profile.
+- Course curriculum.
+- Modules and lessons.
+- Video previews.
+- Downloadable materials.
+- Duration.
+- Price.
+- Certificate conditions.
+- Student reviews.
+- Related courses.
+Provide a clear CTA:
+- التسجيل مجاناً
+- اشترك الآن
+- أضف إلى السلة
+Do not display misleading enrollment statistics or fabricated testimonials.
+C. Course structure
+Implement this hierarchy:
+
+Course → Sections/Modules → Lessons → Learning Materials → Assessments.
+
+Each lesson should support one or more of these formats:
+1. Video lesson.
+2. Written educational article.
+3. PDF document.
+4. Presentation or slides.
+5. Audio lesson.
+6. Downloadable workbook.
+7. External educational resource.
+8. Interactive educational content.
+9. Practical exercise.
+10. Quiz or assessment.
+Allow instructors to combine different formats within the same lesson.
+D. Learning interface
+Build a professional learning environment.
+
+The lesson page should include:
+- Video player.
+- Lesson title.
+- Lesson description.
+- Course navigation/sidebar.
+- Previous and next lesson.
+- Learning progress.
+- Downloadable resources.
+- Lesson completion button.
+- Notes/bookmarks.
+- Related lessons.
+- Discussion or instructor questions where enabled.
+On mobile, the lesson navigation must become a convenient collapsible interface.
+
+Students should be able to resume their last lesson.
+
+Save their progress automatically.
+E. Educational video system
+Video is one of the most important features.
+
+Implement a reusable video player architecture.
+
+Research and evaluate the current official documentation for:
+- Video.js 10.
+- @videojs/react.
+- HLS.js when required.
+- Cloudflare Stream or another compatible streaming provider.
+Use only maintained and compatible packages.
+
+Implement:
+- Responsive playback.
+- Fullscreen.
+- Playback speed.
+- Resume playback.
+- Picture-in-picture when supported.
+- Video progress tracking.
+- Subtitles and captions.
+- Arabic subtitles.
+- English subtitle support when available.
+- Video thumbnails.
+- Lesson duration.
+- Error and loading states.
+- Low-bandwidth playback options when supported.
+Allow administrators to register video content using a provider, video identifier and relevant metadata.
+
+Do not upload large video files to Firestore.
+
+Use a proper video delivery provider.
+
+Architect the video integration using a provider-independent adapter so that Zolak can change its hosting provider later.
+
+For public lessons, support properly licensed public video sources.
+
+For paid or restricted lessons, use a provider that supports protected playback, such as signed playback tokens.
+
+Never assume an unlisted YouTube video is securely protected.
+
+If a secure video provider has not been configured, clearly communicate this limitation instead of pretending paid video access is protected.
+
+Do not introduce paid video services without informing the administrator of the configuration and expected costs.
+F. Downloadable learning materials
+Allow instructors and administrators to upload:
+- PDF files.
+- DOCX documents.
+- PPTX presentations.
+- Excel workbooks.
+- ZIP resources.
+- Images.
+- Audio files.
+Support:
+- Material title.
+- Description.
+- File type.
+- File size.
+- Related course and lesson.
+- Free or restricted status.
+- Download permission.
+- Upload date.
+- Version.
+Paid course documents must only be available to authorized students.
+
+Do not expose public download URLs for restricted material.
+
+Implement server-side access checks and appropriate Firebase Storage security rules.
+G. Quizzes and examinations
+Build a functional assessment engine.
+
+Support:
+- Multiple-choice questions.
+- Multiple-select questions.
+- True/false.
+- Fill in the blanks.
+- Short-answer questions.
+- Manually graded written answers.
+Features:
+- Automatic grading where applicable.
+- Correct-answer explanations.
+- Score calculation.
+- Attempt limits.
+- Pass mark.
+- Randomized question order.
+- Time limits when configured.
+- Result history.
+- Review of incorrect answers.
+- Instructor feedback.
+- Course completion requirements.
+Do not mark assessments as passed merely because a student opens them.
+H. Learning pathways
+Create structured learning paths.
+
+For example:
+
+مسار الذكاء الاصطناعي:
+1. مقدمة في الذكاء الاصطناعي.
+2. أساسيات استخدام Gemini.
+3. هندسة الأوامر.
+4. تطبيقات الذكاء الاصطناعي في العمل.
+5. مشروع تطبيقي نهائي.
+Other possible pathways:
+- التصميم وصناعة المحتوى.
+- العمل الحر.
+- التسويق الرقمي.
+- إدارة المشاريع.
+- المهارات المالية.
+- التحول الرقمي.
+Allow administrators to create, edit and reorder pathways.
+
+Support course prerequisites and completion dependencies.
+I. Certificates
+Create a certificate system.
+
+When students satisfy the course completion requirements:
+- Generate a professional Arabic certificate.
+- Include student name.
+- Course title.
+- Completion date.
+- Unique certificate number.
+- Zolak branding.
+- Instructor or authorized issuer where applicable.
+- Verification QR code.
+Create a public certificate verification page.
+
+A certificate must only be issued after verified completion.
+
+Administrators must be able to revoke an invalid certificate.
+
+PART 5 — STUDENT DASHBOARD
+Create a dedicated account experience.
+
+The student dashboard should display:
+Overview
+- Welcome message.
+- Active courses.
+- Completed courses.
+- Overall learning progress.
+- Certificates earned.
+- Recently accessed lessons.
+My learning
+Display:
+- Enrolled courses.
+- Continue learning.
+- Progress percentage.
+- Completed modules.
+- Upcoming assessments.
+- Available certificates.
+My library
+Store:
+- Saved educational materials.
+- Bookmarked lessons.
+- Downloadable resources.
+- Saved courses.
+- Learning notes.
+My purchases
+Show:
+- Course purchases.
+- Digital subscriptions.
+- Service orders.
+- Payment status.
+- Fulfillment status.
+- Access information.
+- Transaction history.
+My certificates
+Display downloadable certificates and verification links.
+
+All account information must be connected to the authenticated user's actual records.
+
+Never display another customer's information.
+
+PART 6 — PRESERVE AND IMPROVE ZOLAK DIGITAL SERVICES
+The existing marketplace must remain part of the application.
+
+Do not replace the existing service catalog with sample products.
+
+Inspect and preserve existing products, categories, pricing, logos and functionality.
+
+Maintain the existing business rules:
+- Sudanese pound pricing.
+- Dynamic EGP-to-SDG conversion where already implemented.
+- Existing administrative pricing controls.
+- Gemini AI Pro 18-month offer at 84,700 ج.س unless an administrator changes it.
+- Existing Bankak payment workflow.
+- Existing discount functionality where operational.
+Service categories
+Maintain and expand categories such as:
+- الذكاء الاصطناعي.
+- التصميم وصناعة المحتوى.
+- الإنتاجية والأعمال.
+- البرمجة والتطوير.
+- التسويق والمبيعات.
+- التعليم والتدريب.
+- الاشتراكات والترفيه.
+- الأمن والخصوصية.
+- الاستضافة والخدمات السحابية.
+- الخدمات المهنية والوظيفية.
+Each service should have:
+- Its original or authorized brand logo.
+- Service name.
+- Description.
+- Benefits.
+- Subscription duration.
+- Price.
+- Discount.
+- Availability.
+- Fulfillment method.
+- Delivery conditions.
+- Purchase instructions.
+Essential fulfillment correction
+A critical requirement:
+
+Never generate fictitious activation codes or fake access credentials.
+
+A payment submission is not proof that the service has been delivered.
+
+Each product must have a clearly defined fulfillment method:
+1. Verified API-based delivery.
+2. Verified available activation-code inventory.
+3. Manual fulfillment by an authorized administrator.
+Only advertise instant delivery where a real integration or verified available stock makes it possible.
+
+If a service cannot be delivered reliably, mark it unavailable or disable sales until the administrator verifies its availability.
+
+Never remove existing catalog items automatically merely because their delivery configuration is incomplete. Preserve them and flag them for administrative review.
+
+Do not expose shared credentials or private account information to customers without proper authorization.
+
+Only sell digital services and licenses that Zolak is authorized to provide.
+Service fulfillment status
+Implement:
+- بانتظار الدفع.
+- تم رفع إشعار الدفع.
+- قيد مراجعة الدفع.
+- تم تأكيد الدفع.
+- قيد تنفيذ الطلب.
+- تم التسليم.
+- مرفوض.
+- ملغي.
+- مسترد، where applicable.
+For genuinely instant services, the system must verify both payment and availability before delivering the product.
+
+PART 7 — UNIFIED CART AND CHECKOUT
+Create a unified checkout supporting:
+- Paid courses.
+- Digital products.
+- Digital subscriptions.
+- Eligible professional services.
+Store an immutable price snapshot for each order item.
+
+The order must not change retrospectively when an administrator changes product prices.
+
+The checkout should include:
+1. Order summary.
+2. Product or course details.
+3. Customer information.
+4. Email for delivery and account access.
+5. Coupon field.
+6. Total amount in SDG.
+7. Bankak payment instructions.
+8. Transaction reference.
+9. Payment notification upload.
+10. Order confirmation.
+Maintain the existing Bankak payment system.
+Payment security
+The customer submits a transfer notification, but the payment remains unverified until an authorized administrator approves it or a trusted payment verification mechanism confirms it.
+
+Implement:
+- Duplicate transaction detection.
+- Idempotency protection.
+- Secure receipt storage.
+- Server-side price calculation.
+- Payment audit history.
+- Payment approval and rejection reasons.
+- Prevention of double fulfillment.
+Only after approved payment:
+- Enroll the customer in the purchased paid course.
+- Release eligible course materials.
+- Start the relevant subscription entitlement.
+- Trigger real service fulfillment.
+Never grant paid access solely because a frontend button was clicked.
+
+For free courses, allow enrollment without payment.
+
+PART 8 — ADMINISTRATION AND CONTENT MANAGEMENT
+The admin dashboard must become the central management system for the entire Zolak ecosystem.
+
+Create clear administrative modules.
+A. Dashboard overview
+Show:
+- Total customers.
+- New registrations.
+- Active students.
+- Total courses.
+- Total enrollments.
+- Course completion rate.
+- Most popular courses.
+- Total service orders.
+- Pending payments.
+- Confirmed payments.
+- Revenue.
+- Pending fulfillment.
+- Recently created support tickets.
+Calculate statistics from real records and avoid unnecessarily expensive full-collection scans.
+B. Course management
+Administrators must be able to:
+- Create courses.
+- Edit courses.
+- Delete or archive courses with appropriate safeguards.
+- Create modules.
+- Create lessons.
+- Rearrange lesson order.
+- Upload educational files.
+- Register video links and video identifiers.
+- Upload thumbnails and covers.
+- Set course prices.
+- Configure free courses.
+- Configure course discounts.
+- Set prerequisites.
+- Assign instructors.
+- Publish and unpublish courses.
+- Preview a course as a customer.
+Create a proper course builder.
+
+Use a straightforward interface that does not require coding to add content.
+C. Instructor management
+Support instructor profiles.
+
+Allow authorized instructors to:
+- Create assigned courses.
+- Add lessons.
+- Upload materials.
+- Create quizzes.
+- Review student submissions.
+- Track course performance.
+Instructors must only access the courses and records assigned to them.
+D. Educational library management
+Provide the ability to upload and organize independent learning materials, including free and premium resources.
+
+Support categories, tags, resource descriptions, file types and publication controls.
+E. Service marketplace management
+Manage all existing digital services and products.
+
+Edit:
+- Name.
+- Description.
+- Logo.
+- Price.
+- Duration.
+- Discounts.
+- Availability.
+- Stock.
+- Delivery method.
+- Provider configuration.
+- Fulfillment instructions.
+F. Student management
+Administrators can:
+- Search students.
+- View profiles.
+- Inspect enrollments.
+- Track progress.
+- Review certificates.
+- Inspect order history.
+- Suspend accounts when justified.
+- Manage enrollment access.
+G. Payments and orders
+Build a complete order-management interface.
+
+Administrators must be able to:
+- Review Bankak receipts.
+- Verify payment references.
+- Approve or reject payments.
+- Explain rejections.
+- Issue authorized service credentials or codes.
+- Fulfill manual orders.
+- Inspect course enrollment.
+- Review refunds.
+- View order timelines.
+H. Support management
+Preserve the existing Zolak support system.
+
+Allow customers to create tickets related to:
+- Courses.
+- Videos.
+- Learning materials.
+- Payments.
+- Digital subscriptions.
+- Orders.
+- Account problems.
+Create an administrative support inbox with ticket statuses and responses.
+I. Platform settings
+Allow administrators to manage:
+- Platform name and branding.
+- Contact information.
+- Bankak payment instructions.
+- Account details.
+- Currency.
+- Pricing conversion factor.
+- Homepage banners.
+- Featured courses.
+- Featured digital services.
+- Categories.
+- Coupons.
+- Terms and conditions.
+- Privacy policy.
+- Email configuration.
+- Notification settings.
+- Video provider configuration.
+No need to edit source code for normal content and catalog management.
+
+PART 9 — DATABASE AND TECHNICAL ARCHITECTURE
+First inspect the existing database.
+
+Extend the existing Firebase architecture.
+
+Do not create a new backend unnecessarily.
+
+Use Firebase Authentication, Cloud Firestore and Firebase Storage where appropriate.
+
+Use secure server-side operations for privileged actions.
+
+Proposed logical data entities:
+- users
+- roles
+- instructors
+- courseCategories
+- courses
+- courseModules
+- lessons
+- lessonMaterials
+- enrollments
+- lessonProgress
+- quizzes
+- quizQuestions
+- quizAttempts
+- certificates
+- learningPaths
+- learningResources
+- savedItems
+- serviceProducts
+- serviceInventory
+- orders
+- orderItems
+- paymentSubmissions
+- serviceFulfillments
+- coupons
+- supportTickets
+- notifications
+- platformSettings
+- auditLogs
+This is a logical model, not a requirement to create unnecessary collections.
+
+Choose an efficient Firestore structure.
+
+Use pagination, appropriate indexes and transactions where necessary.
+
+Use server-side validation and preserve referential consistency.
+Roles and permissions
+Implement role-based access control:
+- Super Administrator.
+- Administrator.
+- Content Manager.
+- Instructor.
+- Support Agent.
+- Student.
+A user must never be able to grant themselves administrative or instructor privileges.
+
+Protect privileged roles using trusted server-side assignment.
+
+The client must never be trusted for payment approval, certificate issuance, service fulfillment or administrative permissions.
+Firebase security
+Implement and test:
+- Firestore security rules.
+- Storage security rules.
+- Ownership checks.
+- Role checks.
+- Protected course access.
+- Protected lesson materials.
+- Secure order management.
+- Secure administrative actions.
+Never place Firebase Admin SDK credentials, provider secrets or private API keys in frontend code.
+
+Use server-side environment variables and secrets management.
+
+Use Firebase App Check where properly configured and compatible with the existing deployment.
+
+Do not enable configurations that break the development environment.
+
+PART 10 — USER EXPERIENCE AND DESIGN
+The website must look like an original professional educational and technology platform.
+
+Do not replicate ProSkill or any other competitor.
+Visual direction
+Create a distinct Zolak identity.
+
+Use a clean, modern educational design with:
+- Professional course cards.
+- Consistent service logos.
+- Original course illustrations.
+- Attractive course covers.
+- Clear typography.
+- Excellent Arabic typography.
+- Subtle animations.
+- Consistent iconography.
+- Elegant progress indicators.
+- Clear navigation.
+- High-quality responsive layouts.
+Avoid excessive gradients, unnecessary animations, cluttered sections and oversized cards.
+
+Preserve the existing Zolak color identity where it remains appropriate.
+
+Maintain light and dark themes.
+
+Ensure accessibility and readable contrast.
+Responsiveness
+Test:
+- Desktop.
+- Laptop.
+- Tablet.
+- Android phones.
+- iPhones.
+All experiences must work on smaller screens.
+
+Prioritize mobile-first navigation and learning.
+Performance
+Implement:
+- Lazy loading.
+- Image optimization.
+- Code splitting where useful.
+- Efficient Firestore queries.
+- Loading skeletons.
+- Empty states.
+- Error handling.
+- Caching of appropriate public content.
+- Responsive images.
+- Fast navigation.
+Add a data-saving experience for users with slow internet.
+
+Support downloadable materials and resumable learning progress.
+
+Do not cache restricted course content in a publicly accessible cache.
+
+PART 11 — EDUCATIONAL CONTENT AND SEED DATA
+Prepare the platform to accommodate real educational content.
+
+Create a manageable seed structure for sample courses.
+
+Use clearly identifiable demonstration content until the administrator adds actual materials.
+
+Possible initial course themes:
+1. أساسيات الذكاء الاصطناعي.
+2. احتراف استخدام Gemini.
+3. هندسة الأوامر وتطبيقاتها.
+4. التصميم باستخدام Canva.
+5. أساسيات Excel.
+6. مهارات الاتصال والتواصل.
+7. إدارة المشاريع.
+8. التسويق الرقمي.
+9. أساسيات المحاسبة.
+10. العمل الحر.
+11. كتابة السيرة الذاتية.
+12. تطوير LinkedIn.
+13. صناعة المحتوى الرقمي.
+14. إدارة الأعمال الصغيرة.
+Every course must be editable.
+
+Each course may have:
+- Video lessons.
+- PDF materials.
+- Exercises.
+- Quizzes.
+- Reading lists.
+- Practical projects.
+Do not fabricate real instructors, qualifications, certificates or testimonials.
+
+Use only content that Zolak owns, is licensed to use, or has permission to distribute.
+
+Give content administrators an easy way to replace demonstration data.
+
+PART 12 — OPTIONAL INTERACTIVE LEARNING
+Evaluate whether H5P can be integrated efficiently into the current React/Firebase environment.
+
+Prioritize native Zolak quizzes first.
+
+If technically viable, support H5P-compatible interactive learning activities such as:
+- Flashcards.
+- Interactive videos.
+- Drag and drop.
+- Interactive presentations.
+- Fill in the blanks.
+- Image hotspots.
+- Matching exercises.
+Do not introduce a separate large platform merely to provide these features.
+
+Review the license of every package or integration.
+
+Only integrate components that offer real functional benefits and can be maintained.
+
+PART 13 — LOW-BANDWIDTH AND ACCESSIBILITY
+Zolak must be usable by customers with limited connectivity.
+
+Implement:
+- Lightweight pages.
+- Optimized images.
+- Compressed resources.
+- Video playback quality controls where supported.
+- Downloadable learning documents.
+- Lesson progress synchronization.
+- Clear retry buttons.
+- Responsive Arabic subtitles.
+- Keyboard navigation.
+- Proper form labels.
+- Accessible controls.
+Consider Progressive Web App capabilities where compatible.
+
+Offline support should focus on public pages and explicitly downloadable authorized materials.
+
+Do not promise that restricted videos can be watched offline unless that functionality has actually been implemented securely.
+
+PART 14 — NOTIFICATIONS AND COMMUNICATION
+Implement in-app notifications for:
+- Successful enrollment.
+- Payment status changes.
+- New course materials.
+- Course completion.
+- Certificate availability.
+- New lessons.
+- Order fulfillment.
+- Support replies.
+Prepare email notification integration using a configurable provider.
+
+Do not pretend that email or WhatsApp messages have been sent when no provider is configured.
+
+Provide editable notification templates in Arabic.
+
+PART 15 — TESTING AND QUALITY ASSURANCE
+Act as the developer and the customer.
+
+Do not assume that a feature works because its interface appears correctly.
+
+Test the actual workflows.
+Customer journey tests
+Scenario 1: Free course
+- Open Zolak.
+- Browse courses.
+- Open a course.
+- Register for free.
+- Access lessons.
+- Watch videos.
+- Download an authorized file.
+- Complete a lesson.
+- Complete the quiz.
+- Earn a certificate when requirements are met.
+Scenario 2: Paid course
+- Find a paid course.
+- Add it to the cart.
+- Complete the Bankak payment process.
+- Submit a payment notification.
+- Verify pending payment status.
+- Approve payment as administrator.
+- Confirm enrollment.
+- Access restricted lessons.
+Scenario 3: Digital service
+- Browse services.
+- Open product details.
+- Add product to cart.
+- Purchase using Bankak.
+- Submit payment notification.
+- Verify payment.
+- Complete actual fulfillment.
+- Display genuine access or delivery information.
+Scenario 4: Administrator
+- Log in as authorized administrator.
+- Create a new course.
+- Add two modules.
+- Add video lessons.
+- Upload a PDF.
+- Create a quiz.
+- Publish the course.
+- Preview it as a customer.
+- Inspect an enrollment and its progress.
+Scenario 5: Security
+- Attempt to access paid material without enrollment.
+- Attempt to change another user's records.
+- Attempt to approve a payment from a student account.
+- Attempt to assign an administrator role from the frontend.
+- Attempt to access a restricted service code without authorization.
+All unauthorized operations must fail.
+Technical checks
+Run all relevant existing project commands.
+
+At minimum:
+- Install compatible dependencies.
+- Run the production build.
+- Run existing unit tests.
+- Run lint checks if configured.
+- Test Firebase integration.
+- Test database security rules where tooling is available.
+- Inspect browser console errors.
+- Test responsive layouts.
+- Test all important forms and buttons.
+- Test error and empty states.
+Resolve build errors and broken navigation before declaring completion.
+
+Do not claim that deployment, payment processing or protected playback is operational unless actually verified.
+
+PART 16 — PROJECT EXECUTION STRATEGY
+Implement in the following order, without unnecessarily interrupting the workflow:
+
+PHASE 1 — Audit
+Inspect the full project and establish the technical baseline.
+
+PHASE 2 — Architecture
+Design and implement the shared education and marketplace data architecture.
+
+PHASE 3 — Academy
+Build course catalog, detail pages, curriculum, video learning interface, downloadable materials, quizzes and student progress.
+
+PHASE 4 — Student account
+Integrate enrollments, purchases, resources, bookmarks and certificates.
+
+PHASE 5 — Marketplace
+Preserve existing services and integrate the new digital education products with the existing cart and Bankak checkout.
+
+PHASE 6 — Administration
+Build course management, content uploads, instructors, learners, service fulfillment, payment management and settings.
+
+PHASE 7 — Security
+Complete authorization, protected materials, access entitlement and audit logging.
+
+PHASE 8 — Design and performance
+Improve visual consistency, Arabic RTL, mobile experience and loading performance.
+
+PHASE 9 — Testing
+Execute end-to-end customer and administrator workflows. Fix identified problems.
+
+PHASE 10 — Finalization
+Leave the entire application runnable and provide an implementation report.
+
+If the project becomes too large for one execution context, preserve a checkpoint and document precisely what is completed and what remains. Do not discard work or restart the project.
+
+PART 17 — ACCEPTANCE CRITERIA
+The transformation is complete only when all the following are true:
+1. Zolak has two fully integrated divisions: Academy and Digital Services.
+2. The educational platform supports actual courses, modules, lessons and materials.
+3. Users can register and enroll in free courses.
+4. Paid courses follow verified payment and enrollment workflows.
+5. Videos are playable through the configured video provider.
+6. Lesson progress is saved and restored.
+7. Quizzes can be completed and graded.
+8. Certificates are generated only after genuine completion.
+9. Administrators can manage courses without programming.
+10. The existing digital services catalog is preserved.
+11. The digital services marketplace continues to work.
+12. Bankak payments have an auditable approval workflow.
+13. Real service fulfillment is implemented without fabricated access codes.
+14. Student accounts contain real learning and purchasing records.
+15. Restricted documents and videos are protected.
+16. All customer-facing interfaces are Arabic and RTL.
+17. The website works on desktop and mobile.
+18. There are no dead buttons or misleading actions.
+19. The production build succeeds.
+20. Firebase security rules and application permissions are reviewed and tested.
+
+FINAL INSTRUCTION
+You are not merely designing a website.
+
+You are building the foundation of a sustainable Sudanese educational and digital services business.
+
+Think simultaneously as:
+- A customer discovering Zolak.
+- A student taking their first course.
+- A professional purchasing digital tools.
+- An instructor publishing educational materials.
+- An administrator managing the business.
+- A developer responsible for security, reliability and maintainability.
+Prioritize real functionality, simplicity, user trust, accessibility and commercial usability.
+
+Do not overengineer the application.
+
+Do not add paid dependencies without a strong justification.
+
+Do not invent integrations, credentials, customer information or educational content.
+
+Do not remove existing working features.
+
+Do not copy competitors.
+
+Make every important action functional.
+
+Deliver a polished, coherent, fully integrated Zolak ecosystem that can grow into a major Arabic digital learning and services platform.
+
+Start by auditing the existing application, then implement the transformation directly in the current project.
+
+
+
+
+
+3. Important implementation decisions
+There are five things I deliberately included because they can make the difference between a nice-looking website and a functioning business.
+
+1. The academy must have a real LMS.
+
+Students need to register, continue lessons, track progress, complete assessments and receive certificates. Simply uploading videos to product cards will not create an educational platform.
+
+2. Video hosting needs its own architecture.
+
+Video.js 10 is a suitable player candidate. For protected video delivery, Cloudflare Stream supports signed URLs, but it is a paid service. The platform should therefore support a configurable provider rather than assuming video hosting is free. 
+GitHub+2
+
+
+3. Don't compromise the existing marketplace.
+
+Zolak should have one account, one shopping experience, one payment system and two product types: educational products and digital services.
+
+4. Security must control access.
+
+Firebase Security Rules and server-side authorization must protect paid educational files and customer entitlements. 
+firebase.google.com+2
+
+
+5. Make the platform manageable without a developer.
+
+The administrator should be able to add a course, upload a video, attach a PDF, create a quiz, publish it, set its price and manage enrollments without editing source code.
+4. My recommended final Zolak structure
+زولك | Zolak
+تعلّم • طوّر مهاراتك • احصل على أدواتك الرقمية
+أكاديمية زولك
+
+التعليم والتطوير المهني
+
+الدورات
+
+الفيديوهات
+
+المكتبة التعليمية
+
+الاختبارات والشهادات
+
+مسارات التعلم
+
+
+متجر زولك
+
+الخدمات والمنتجات الرقمية
+
+اشتراكات الذكاء الاصطناعي
+
+التصميم والإنتاجية
+
+البرامج والتطبيقات
+
+الخدمات المهنية
+
+بطاقات الألعاب
+
+
+
+
+حساب واحد لكل خدمات زولك
+الطالبالمشتريالمتدرب
+حسابي في زولك
+طلباتي • دوراتي • ملفاتي • شهاداتي • اشتراكاتي
+لوحة الإدارة المركزية
+إدارة التعليم والمتجر والمدفوعات والعملاء والمحتوى
+
+
+My strongest recommendation: Build Zolak Academy as the main long-term growth engine, while retaining the digital services marketplace as the commercial engine. Educational courses, practical materials and professional training can bring customers into the platform; the digital tools they need to apply what they learn become a natural second purchase.
+
+This creates a much stronger business model than a digital subscription store alone.
+
+
+
+
+
+
+
+
+
+
+
+
+Is this conversation helpful so far?
