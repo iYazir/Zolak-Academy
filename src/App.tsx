@@ -1,6 +1,5 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Award,
   CheckCircle2,
   Clock,
   Gift,
@@ -8,30 +7,69 @@ import {
   MessageCircle,
   Play,
   Search,
+  ShieldCheck,
   Sparkles,
   Users,
   X,
+  Zap,
 } from 'lucide-react';
 import { MarketplaceProvider, useMarketplace } from './context/MarketplaceContext';
 import { CartItem, Order, Product } from './types/marketplace';
 import { ActiveRoute, Footer, Header, MobileBottomNav } from './components/HeaderAndFooter';
-import {
-  ProductCard,
-  ProductDetailModal,
-  ServiceBrandLogo,
-} from './components/ProductCardAndSheet';
-import { CartDrawer, CheckoutModal } from './components/CartAndCheckoutModal';
-import { AccountView, OrderTrackingView } from './components/OrdersAndAccountViews';
-import { InfoAndSupportPages } from './components/InfoAndSupportPages';
-import { AdminDashboard } from './components/AdminDashboard';
-import {
-  AcademyCatalogView,
-  CertificateVerificationView,
-  ClassroomPlayerView,
-  CourseDetailView,
-  EducationalLibraryView,
-} from './components/AcademyViews';
+import { ProductCard, ServiceBrandLogo } from './components/ProductCardAndSheet';
 import { calculateServicePricing, formatSdg } from './utils/pricing';
+
+const ProductDetailModal = lazy(() =>
+  import('./components/ProductCardAndSheet').then((m) => ({ default: m.ProductDetailModal }))
+);
+const CartDrawer = lazy(() =>
+  import('./components/CartAndCheckoutModal').then((m) => ({ default: m.CartDrawer }))
+);
+const CheckoutModal = lazy(() =>
+  import('./components/CartAndCheckoutModal').then((m) => ({ default: m.CheckoutModal }))
+);
+const AccountView = lazy(() =>
+  import('./components/OrdersAndAccountViews').then((m) => ({ default: m.AccountView }))
+);
+const OrderTrackingView = lazy(() =>
+  import('./components/OrdersAndAccountViews').then((m) => ({ default: m.OrderTrackingView }))
+);
+const InfoAndSupportPages = lazy(() =>
+  import('./components/InfoAndSupportPages').then((m) => ({ default: m.InfoAndSupportPages }))
+);
+const AdminDashboard = lazy(() =>
+  import('./components/AdminDashboard').then((m) => ({ default: m.AdminDashboard }))
+);
+const AcademyCatalogView = lazy(() =>
+  import('./components/AcademyViews').then((m) => ({ default: m.AcademyCatalogView }))
+);
+const CertificateVerificationView = lazy(() =>
+  import('./components/AcademyViews').then((m) => ({ default: m.CertificateVerificationView }))
+);
+const ClassroomPlayerView = lazy(() =>
+  import('./components/AcademyViews').then((m) => ({ default: m.ClassroomPlayerView }))
+);
+const CourseDetailView = lazy(() =>
+  import('./components/AcademyViews').then((m) => ({ default: m.CourseDetailView }))
+);
+const EducationalLibraryView = lazy(() =>
+  import('./components/AcademyViews').then((m) => ({ default: m.EducationalLibraryView }))
+);
+
+function RouteLoadingFallback() {
+  return (
+    <div className="wrap" style={{ padding: '48px 16px', textAlign: 'center' }}>
+      <div className="panel" style={{ padding: '32px 20px', maxWidth: '420px', margin: '0 auto' }}>
+        <div style={{ fontWeight: 900, fontSize: '15px', color: 'var(--brand)' }}>
+          جاري التحميل...
+        </div>
+        <div style={{ fontSize: '12.5px', color: 'var(--muted)', marginTop: '6px' }}>
+          زولك | تعلم واشترك بضغطة واحدة
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function MarketplaceContent() {
   const {
@@ -237,7 +275,11 @@ function MarketplaceContent() {
   };
 
   if (activeRoute === 'admin') {
-    return <AdminDashboard onExitAdmin={() => handleNavigate('home')} />;
+    return (
+      <Suspense fallback={<RouteLoadingFallback />}>
+        <AdminDashboard onExitAdmin={() => handleNavigate('home')} />
+      </Suspense>
+    );
   }
 
   return (
@@ -254,29 +296,32 @@ function MarketplaceContent() {
           {/* 1. GOOGLE-STYLE SEARCH HERO + FREE ACADEMY REWARD PROPOSITION */}
           <section
             style={{
-              padding: '38px 0 30px',
+              padding: '32px 0 28px',
               background:
                 'radial-gradient(900px 320px at 50% 0%, var(--brand-wash), transparent 72%)',
               borderBottom: '1px solid var(--line)',
             }}
           >
-            <div className="wrap" style={{ maxWidth: '820px', textAlign: 'center' }}>
+            <div className="wrap" style={{ maxWidth: '860px', textAlign: 'center' }}>
               <div
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
+                  justifyContent: 'center',
                   gap: '8px',
-                  padding: '6px 14px',
-                  borderRadius: '999px',
+                  padding: '8px 14px',
+                  borderRadius: '14px',
                   background: 'var(--brand-wash)',
                   color: 'var(--brand-ink)',
                   fontSize: '12.5px',
                   fontWeight: 900,
                   marginBottom: '14px',
                   border: '1px solid rgba(13, 122, 95, 0.22)',
+                  lineHeight: 1.5,
+                  maxWidth: '100%',
                 }}
               >
-                <Gift size={15} />
+                <Gift size={15} style={{ flexShrink: 0 }} />
                 <span>
                   أكمل أي دورة مجانية في أكاديمية زولك واحصل فوراً على خصم 10% على الخدمة المرتبطة!
                 </span>
@@ -284,12 +329,12 @@ function MarketplaceContent() {
 
               <h1
                 style={{
-                  fontSize: 'clamp(28px, 4.5vw, 44px)',
+                  fontSize: 'clamp(25px, 4.5vw, 44px)',
                   fontWeight: 900,
                   letterSpacing: '-0.02em',
                   color: 'var(--ink)',
-                  margin: '0 0 8px 0',
-                  lineHeight: 1.2,
+                  margin: '0 0 10px 0',
+                  lineHeight: 1.25,
                 }}
               >
                 زولك | تعلم واشترك بضغطة واحدة.
@@ -297,13 +342,15 @@ function MarketplaceContent() {
 
               <p
                 style={{
-                  fontSize: 'clamp(15px, 2vw, 18px)',
+                  fontSize: 'clamp(14px, 2vw, 17.5px)',
                   color: 'var(--muted)',
                   fontWeight: 600,
-                  margin: '0 0 22px 0',
+                  margin: '0 auto 20px',
+                  maxWidth: '680px',
+                  lineHeight: 1.6,
                 }}
               >
-                دوراتك التدريبية <strong style={{ fontWeight: 900, color: 'var(--ink)' }}>المجانية 100%</strong> واشتراكاتك الرقمية الفورية في مكان واحد.
+                دوراتك التدريبية <strong style={{ fontWeight: 900, color: 'var(--ink)' }}>المجانية 100%</strong> واشتراكاتك الرقمية الرسمية في السودان بالدفع عبر <strong style={{ fontWeight: 900, color: 'var(--brand-ink)' }}>بنكك</strong> في مكان واحد.
               </p>
 
               {/* GOOGLE-STYLE ELEVATED PILL SEARCH BAR */}
@@ -345,7 +392,7 @@ function MarketplaceContent() {
                     type="search"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="ابحث عن دورة مجانية أو اشتراك رقمي (Gemini, Canva, Office, CapCut)..."
+                    placeholder="ابحث عن دورة مجانية أو اشتراك رقمي..."
                     aria-label="ابحث عن دورة مجانية أو خدمة رقمية"
                     style={{
                       width: '100%',
@@ -390,8 +437,8 @@ function MarketplaceContent() {
                   type="submit"
                   className="btn-primary hero-search-btn"
                   style={{
-                    height: '44px',
-                    padding: '0 20px',
+                    minHeight: '44px',
+                    padding: '10px 22px',
                     borderRadius: '999px',
                     fontSize: '13.5px',
                     fontWeight: 900,
@@ -430,8 +477,8 @@ function MarketplaceContent() {
                       type="button"
                       onClick={() => setSearchQuery(chip.q)}
                       style={{
-                        height: '30px',
-                        padding: '0 12px',
+                        minHeight: '32px',
+                        padding: '4px 13px',
                         borderRadius: '999px',
                         border: active ? '1.5px solid var(--brand)' : '1px solid var(--line)',
                         background: active ? 'var(--brand-wash)' : 'var(--surface)',
@@ -445,6 +492,51 @@ function MarketplaceContent() {
                     </button>
                   );
                 })}
+              </div>
+
+              {/* Conversion Action Buttons + Sudanese Trust & Value Strip */}
+              <div className="zolak-hero-cta-row">
+                <button
+                  type="button"
+                  className="btn-primary"
+                  onClick={() =>
+                    coursesSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  }
+                  style={{ borderRadius: '13px', padding: '11px 22px', fontSize: '14px', fontWeight: 900 }}
+                >
+                  <GraduationCap size={17} />
+                  <span>ابدأ دورة مجانية واحصل على خصم 10%</span>
+                </button>
+                <button
+                  type="button"
+                  className="btn-ghost"
+                  onClick={() =>
+                    servicesSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  }
+                  style={{ borderRadius: '13px', padding: '11px 20px', fontSize: '14px', fontWeight: 800 }}
+                >
+                  <Sparkles size={16} style={{ color: 'var(--brand)' }} />
+                  <span>تصفح الاشتراكات ({products.length})</span>
+                </button>
+              </div>
+
+              <div className="zolak-trust-strip" aria-label="مميزات وضمانات منصة زولك">
+                <div className="zolak-trust-pill">
+                  <Zap size={15} style={{ color: 'var(--brand)', flexShrink: 0 }} />
+                  <span>تفعيل آمن بدون كلمة مرور</span>
+                </div>
+                <div className="zolak-trust-pill">
+                  <ShieldCheck size={15} style={{ color: '#0D7A5F', flexShrink: 0 }} />
+                  <span>ضمان استرداد 7 أيام كاملة</span>
+                </div>
+                <div className="zolak-trust-pill">
+                  <GraduationCap size={15} style={{ color: '#C89D28', flexShrink: 0 }} />
+                  <span>{publishedCourses.length} دورات مجانية + شهادة</span>
+                </div>
+                <div className="zolak-trust-pill">
+                  <Clock size={15} style={{ color: 'var(--brand)', flexShrink: 0 }} />
+                  <span>تسليم سريع 1–3 أيام عبر بنكك</span>
+                </div>
               </div>
             </div>
           </section>
@@ -465,7 +557,7 @@ function MarketplaceContent() {
                 marginBottom: '18px',
               }}
             >
-              <div>
+              <div style={{ minWidth: 0, flex: '1 1 280px' }}>
                 <div
                   style={{
                     display: 'inline-flex',
@@ -475,15 +567,16 @@ function MarketplaceContent() {
                     fontWeight: 900,
                     color: '#0D7A5F',
                     marginBottom: '4px',
+                    flexWrap: 'wrap',
                   }}
                 >
-                  <GraduationCap size={16} />
+                  <GraduationCap size={16} style={{ flexShrink: 0 }} />
                   <span>أكاديمية زولك المجانية · الدورات التدريبية في المقدمة</span>
                 </div>
-                <h2 style={{ fontSize: '23px', fontWeight: 800, margin: 0, color: 'var(--ink)' }}>
+                <h2 style={{ fontSize: 'clamp(19px, 3vw, 23px)', fontWeight: 800, margin: 0, color: 'var(--ink)', lineHeight: 1.35 }}>
                   الدورات <strong style={{ fontWeight: 900, color: '#0D7A5F' }}>المجانية 100%</strong> — أكمل الدورة واحصل على كود خصم 10%
                 </h2>
-                <p style={{ fontSize: '13.5px', color: 'var(--muted)', margin: '4px 0 0 0' }}>
+                <p style={{ fontSize: '13.5px', color: 'var(--muted)', margin: '4px 0 0 0', lineHeight: 1.6 }}>
                   تعلّم مجاناً بالفيديو والملفات العربية، وفور إتمام الدورة يصدر لك كود خصم 10% خاص بك لشراء الخدمة المرتبطة بها.
                 </p>
               </div>
@@ -492,7 +585,7 @@ function MarketplaceContent() {
                 type="button"
                 className="btn-ghost"
                 onClick={() => handleNavigate('academy')}
-                style={{ height: '40px', padding: '0 16px', fontSize: '13px', fontWeight: 800 }}
+                style={{ minHeight: '42px', padding: '8px 16px', fontSize: '13px', fontWeight: 800 }}
               >
                 <span>عرض أكاديمية زولك ({publishedCourses.length}) ←</span>
               </button>
@@ -551,13 +644,14 @@ function MarketplaceContent() {
                         <div
                           style={{
                             display: 'flex',
-                            alignItems: 'center',
+                            alignItems: 'flex-start',
                             justifyContent: 'space-between',
                             gap: '8px',
                             marginBottom: '10px',
+                            flexWrap: 'wrap',
                           }}
                         >
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
                             <ServiceBrandLogo
                               brand={
                                 course.id.includes('gemini') || course.id.includes('english')
@@ -570,10 +664,10 @@ function MarketplaceContent() {
                               }
                               size={38}
                             />
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', minWidth: 0 }}>
                               <span
                                 className="en"
-                                style={{ fontSize: '11.5px', fontWeight: 900, color: 'var(--ink)' }}
+                                style={{ fontSize: '11.5px', fontWeight: 900, color: 'var(--ink)', lineHeight: 1.3 }}
                               >
                                 {course.id.includes('english')
                                   ? 'English for Orgs · Gemini'
@@ -611,6 +705,7 @@ function MarketplaceContent() {
                               display: 'inline-flex',
                               alignItems: 'center',
                               gap: '4px',
+                              flexShrink: 0,
                             }}
                           >
                             <Clock size={13} />
@@ -625,14 +720,14 @@ function MarketplaceContent() {
                             fontWeight: 900,
                             color: 'var(--ink)',
                             margin: '0 0 6px 0',
-                            lineHeight: 1.4,
+                            lineHeight: 1.45,
                             cursor: 'pointer',
                           }}
                         >
                           {course.titleAr}
                         </h3>
 
-                        <div style={{ fontSize: '12px', color: 'var(--muted)', fontWeight: 700 }}>
+                        <div style={{ fontSize: '12px', color: 'var(--muted)', fontWeight: 700, lineHeight: 1.45 }}>
                           المدرب: {course.instructor.nameAr}
                         </div>
 
@@ -657,6 +752,7 @@ function MarketplaceContent() {
                                 display: 'flex',
                                 alignItems: 'center',
                                 gap: '6px',
+                                lineHeight: 1.45,
                               }}
                             >
                               <ServiceBrandLogo
@@ -664,7 +760,7 @@ function MarketplaceContent() {
                                 imageUrl={primaryService.imageUrl}
                                 size={20}
                               />
-                              <span>
+                              <span style={{ minWidth: 0 }}>
                                 {earnedReward
                                   ? `كود خصمك جاهز: ${earnedReward.code}`
                                   : `مكافأة الإتمام: خصم ${serviceBreakdown.courseDiscountPercent}% على ${primaryService.nameAr}`}
@@ -673,10 +769,11 @@ function MarketplaceContent() {
                             <div
                               className="tabular-nums"
                               style={{
-                                marginTop: '4px',
+                                marginTop: '5px',
                                 display: 'flex',
                                 alignItems: 'center',
                                 gap: '6px',
+                                flexWrap: 'wrap',
                               }}
                             >
                               <span style={{ color: 'var(--muted)' }}>السعر بالخصم:</span>
@@ -698,7 +795,7 @@ function MarketplaceContent() {
                         )}
                       </div>
 
-                      <div style={{ display: 'flex', gap: '8px', paddingTop: '6px' }}>
+                      <div style={{ display: 'flex', gap: '8px', paddingTop: '6px', flexWrap: 'wrap' }}>
                         <button
                           type="button"
                           className="btn-primary"
@@ -707,15 +804,16 @@ function MarketplaceContent() {
                             handleStartClassroom(course.id);
                           }}
                           style={{
-                            flex: 1,
-                            height: '40px',
+                            flex: '1 1 160px',
+                            minHeight: '42px',
+                            padding: '8px 14px',
                             borderRadius: '11px',
                             justifyContent: 'center',
                             fontWeight: 900,
                             fontSize: '13px',
                           }}
                         >
-                          <Play size={15} />
+                          <Play size={15} style={{ flexShrink: 0 }} />
                           <span>
                             {enrollment
                               ? `متابعة التعلم (${enrollment.progressPercent}%)`
@@ -732,13 +830,14 @@ function MarketplaceContent() {
                               setSelectedProduct(primaryService);
                             }}
                             style={{
-                              height: '40px',
-                              padding: '0 12px',
+                              minHeight: '42px',
+                              padding: '8px 12px',
                               borderRadius: '11px',
                               fontSize: '12px',
                               fontWeight: 900,
                               borderColor: '#10b981',
                               color: '#0D7A5F',
+                              flex: '1 1 auto',
                             }}
                           >
                             استخدم خصم 10%
@@ -773,29 +872,22 @@ function MarketplaceContent() {
                 marginBottom: '16px',
               }}
             >
-              <div>
-                <h2 style={{ fontSize: '23px', fontWeight: 900, margin: 0, color: 'var(--ink)' }}>
+              <div style={{ minWidth: 0 }}>
+                <h2 style={{ fontSize: 'clamp(19px, 3vw, 23px)', fontWeight: 900, margin: 0, color: 'var(--ink)', lineHeight: 1.35 }}>
                   الخدمات والاشتراكات الرقمية الفورية
                 </h2>
-                <p style={{ fontSize: '13.5px', color: 'var(--muted)', margin: '4px 0 0 0' }}>
+                <p style={{ fontSize: '13.5px', color: 'var(--muted)', margin: '4px 0 0 0', lineHeight: 1.6 }}>
                   اختر اشتراكك الرسمي، طبّق كود مكافأة الدورة للحصول على خصم 10%، وادفع بسهولة عبر بنكك.
                 </p>
               </div>
 
-              <div
-                className="category-chips-scroll"
-                style={{
-                  display: 'flex',
-                  gap: '8px',
-                  flexWrap: 'wrap',
-                }}
-              >
+              <div className="category-chips-scroll">
                 <button
                   type="button"
                   onClick={() => setSelectedCategoryId('all')}
                   style={{
-                    height: '40px',
-                    padding: '0 16px',
+                    minHeight: '40px',
+                    padding: '6px 16px',
                     borderRadius: '999px',
                     border:
                       selectedCategoryId === 'all'
@@ -818,8 +910,8 @@ function MarketplaceContent() {
                     type="button"
                     onClick={() => setSelectedCategoryId(cat.id)}
                     style={{
-                      height: '40px',
-                      padding: '0 16px',
+                      minHeight: '40px',
+                      padding: '6px 16px',
                       borderRadius: '999px',
                       border:
                         selectedCategoryId === cat.id
@@ -855,16 +947,27 @@ function MarketplaceContent() {
                 gap: '12px',
               }}
             >
-              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px', fontSize: '12.5px', color: 'var(--ink)' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  gap: '8px 14px',
+                  fontSize: '12.5px',
+                  color: 'var(--ink)',
+                  lineHeight: 1.6,
+                  minWidth: 0,
+                  flex: '1 1 280px',
+                }}
+              >
                 <span style={{ fontWeight: 900, color: 'var(--brand-ink)' }}>
-                  💳 الدفع عبر تطبيق بنكك (بنك الخرطوم):
+                  💳 الدفع عبر بنكك (بنك الخرطوم):
                 </span>
                 <span>
-                  حساب رقم <b className="en tabular-nums">1543736</b> — باسم: <b>{settings.bankakBeneficiaryName || 'ياسر امير جابر البكرى'}</b> — <b>فرع سعد قشرة</b>
+                  حساب <b className="en tabular-nums">1543736</b> — <b>{settings.bankakBeneficiaryName || 'ياسر امير جابر البكرى'}</b> (فرع سعد قشرة)
                 </span>
-                <span>·</span>
                 <span>
-                  إرسال إشعار الدفع لواتساب:{' '}
+                  واتساب الإشعار:{' '}
                   <a
                     href="https://wa.me/249999009924"
                     target="_blank"
@@ -876,9 +979,8 @@ function MarketplaceContent() {
                     +249999009924
                   </a>
                 </span>
-                <span>·</span>
                 <span>
-                  التسليم: <b>من 1 إلى 3 أيام</b>
+                  التسليم: <b>1 إلى 3 أيام</b>
                 </span>
               </div>
 
@@ -889,14 +991,17 @@ function MarketplaceContent() {
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
+                  justifyContent: 'center',
                   gap: '6px',
-                  padding: '6px 12px',
+                  minHeight: '38px',
+                  padding: '8px 14px',
                   borderRadius: '999px',
                   background: '#0D7A5F',
                   color: '#fff',
                   fontSize: '12px',
                   fontWeight: 900,
                   textDecoration: 'none',
+                  flexShrink: 0,
                 }}
               >
                 <span>انضم لعائلة زولك على واتساب ←</span>
@@ -950,84 +1055,90 @@ function MarketplaceContent() {
 
       {activeRoute === 'academy' && (
         <main>
-          {showCertificateInAcademy ? (
-            <CertificateVerificationView
-              initialCertificateNumber={certificateLookupNumber}
-              onBack={() => setShowCertificateInAcademy(false)}
-            />
-          ) : showLibraryInAcademy ? (
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">
-              <button
-                type="button"
-                onClick={() => setShowLibraryInAcademy(false)}
-                className="mb-2 px-4 py-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs font-extrabold text-[var(--text-primary)]"
-              >
-                ← العودة إلى الدورات المجانية
-              </button>
-              <EducationalLibraryView onSelectCourse={handleOpenCourseDetail} />
-            </div>
-          ) : classroomState ? (
-            <ClassroomPlayerView
-              courseId={classroomState.courseId}
-              initialLessonId={classroomState.lessonId}
-              onBackToCourse={() => {
-                setSelectedCourseId(classroomState.courseId);
-                setClassroomState(null);
-              }}
-              onOpenCertificate={(certNum) => handleOpenCertificate(certNum)}
-              onSelectProduct={handleSelectProductById}
-              onQuickBuyWithDiscount={(productId, code) => {
-                const prod = products.find((p) => p.id === productId);
-                if (prod) {
-                  setCouponCode(code || 'COURSE10');
-                  handleQuickBuyProduct(prod);
-                }
-              }}
-            />
-          ) : selectedCourseId ? (
-            <CourseDetailView
-              courseId={selectedCourseId}
-              onBack={() => setSelectedCourseId(null)}
-              onStartClassroom={handleStartClassroom}
-              onSelectProduct={handleSelectProductById}
-              onQuickBuyWithDiscount={(productId, code) => {
-                const prod = products.find((p) => p.id === productId);
-                if (prod) {
-                  setCouponCode(code || 'COURSE10');
-                  handleQuickBuyProduct(prod);
-                }
-              }}
-            />
-          ) : (
-            <AcademyCatalogView
-              onSelectCourse={handleOpenCourseDetail}
-              onStartClassroom={(cId) => handleStartClassroom(cId)}
-              onOpenLibrary={handleOpenLibrary}
-              onOpenVerifyCertificate={handleOpenCertificate}
-            />
-          )}
+          <Suspense fallback={<RouteLoadingFallback />}>
+            {showCertificateInAcademy ? (
+              <CertificateVerificationView
+                initialCertificateNumber={certificateLookupNumber}
+                onBack={() => setShowCertificateInAcademy(false)}
+              />
+            ) : showLibraryInAcademy ? (
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+                <button
+                  type="button"
+                  onClick={() => setShowLibraryInAcademy(false)}
+                  className="mb-2 px-4 py-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs font-extrabold text-[var(--text-primary)]"
+                >
+                  ← العودة إلى الدورات المجانية
+                </button>
+                <EducationalLibraryView onSelectCourse={handleOpenCourseDetail} />
+              </div>
+            ) : classroomState ? (
+              <ClassroomPlayerView
+                courseId={classroomState.courseId}
+                initialLessonId={classroomState.lessonId}
+                onBackToCourse={() => {
+                  setSelectedCourseId(classroomState.courseId);
+                  setClassroomState(null);
+                }}
+                onOpenCertificate={(certNum) => handleOpenCertificate(certNum)}
+                onSelectProduct={handleSelectProductById}
+                onQuickBuyWithDiscount={(productId, code) => {
+                  const prod = products.find((p) => p.id === productId);
+                  if (prod) {
+                    setCouponCode(code || 'COURSE10');
+                    handleQuickBuyProduct(prod);
+                  }
+                }}
+              />
+            ) : selectedCourseId ? (
+              <CourseDetailView
+                courseId={selectedCourseId}
+                onBack={() => setSelectedCourseId(null)}
+                onStartClassroom={handleStartClassroom}
+                onSelectProduct={handleSelectProductById}
+                onQuickBuyWithDiscount={(productId, code) => {
+                  const prod = products.find((p) => p.id === productId);
+                  if (prod) {
+                    setCouponCode(code || 'COURSE10');
+                    handleQuickBuyProduct(prod);
+                  }
+                }}
+              />
+            ) : (
+              <AcademyCatalogView
+                onSelectCourse={handleOpenCourseDetail}
+                onStartClassroom={(cId) => handleStartClassroom(cId)}
+                onOpenLibrary={handleOpenLibrary}
+                onOpenVerifyCertificate={handleOpenCertificate}
+              />
+            )}
+          </Suspense>
         </main>
       )}
 
       {activeRoute === 'track' && (
         <main>
-          <OrderTrackingView initialOrderNumber={trackOrderNumber} />
+          <Suspense fallback={<RouteLoadingFallback />}>
+            <OrderTrackingView initialOrderNumber={trackOrderNumber} />
+          </Suspense>
         </main>
       )}
 
       {activeRoute === 'account' && (
         <main>
-          <AccountView
-            onNavigateToTrack={(ordNum) => {
-              if (ordNum) setTrackOrderNumber(ordNum);
-              handleNavigate('track');
-            }}
-            onOpenAdmin={() => handleNavigate('admin')}
-            onNavigate={handleNavigate}
-            onOpenCourse={handleOpenCourseDetail}
-            onOpenCertificate={(certNum) => handleOpenCertificate(certNum)}
-            onSelectProduct={handleSelectProductById}
-          />
+          <Suspense fallback={<RouteLoadingFallback />}>
+            <AccountView
+              onNavigateToTrack={(ordNum) => {
+                if (ordNum) setTrackOrderNumber(ordNum);
+                handleNavigate('track');
+              }}
+              onOpenAdmin={() => handleNavigate('admin')}
+              onNavigate={handleNavigate}
+              onOpenCourse={handleOpenCourseDetail}
+              onOpenCertificate={(certNum) => handleOpenCertificate(certNum)}
+              onSelectProduct={handleSelectProductById}
+            />
+          </Suspense>
         </main>
       )}
 
@@ -1039,7 +1150,9 @@ function MarketplaceContent() {
         activeRoute === 'refund' ||
         activeRoute === 'contact') && (
         <main>
-          <InfoAndSupportPages route={activeRoute} onNavigate={handleNavigate} />
+          <Suspense fallback={<RouteLoadingFallback />}>
+            <InfoAndSupportPages route={activeRoute} onNavigate={handleNavigate} />
+          </Suspense>
         </main>
       )}
 
@@ -1049,28 +1162,38 @@ function MarketplaceContent() {
       <MobileBottomNav activeRoute={activeRoute} onNavigate={handleNavigate} />
 
       {/* Product Detail Sheet */}
-      <ProductDetailModal
-        product={selectedProduct}
-        onClose={() => setSelectedProduct(null)}
-        onDirectCheckout={handleDirectCheckout}
-        onOpenConnectedCourse={handleOpenCourseDetail}
-      />
+      {selectedProduct && (
+        <Suspense fallback={null}>
+          <ProductDetailModal
+            product={selectedProduct}
+            onClose={() => setSelectedProduct(null)}
+            onDirectCheckout={handleDirectCheckout}
+            onOpenConnectedCourse={handleOpenCourseDetail}
+          />
+        </Suspense>
+      )}
 
       {/* Slide-Over Cart */}
-      <CartDrawer
-        onProceedToCheckout={() => {
-          setDirectCheckoutItem(null);
-          setIsCheckoutOpen(true);
-        }}
-      />
+      <Suspense fallback={null}>
+        <CartDrawer
+          onProceedToCheckout={() => {
+            setDirectCheckoutItem(null);
+            setIsCheckoutOpen(true);
+          }}
+        />
+      </Suspense>
 
       {/* Bankak Checkout Modal */}
-      <CheckoutModal
-        isOpen={isCheckoutOpen}
-        onClose={() => setIsCheckoutOpen(false)}
-        directCheckoutItem={directCheckoutItem}
-        onOrderCompleted={handleOrderCompleted}
-      />
+      {isCheckoutOpen && (
+        <Suspense fallback={null}>
+          <CheckoutModal
+            isOpen={isCheckoutOpen}
+            onClose={() => setIsCheckoutOpen(false)}
+            directCheckoutItem={directCheckoutItem}
+            onOrderCompleted={handleOrderCompleted}
+          />
+        </Suspense>
+      )}
 
       {/* Attractive Mobile-First WhatsApp Community Invitation Pop-Up */}
       {showWhatsappPopup && !isCheckoutOpen && !selectedProduct && (
@@ -1096,8 +1219,9 @@ function MarketplaceContent() {
             style={{
               width: '100%',
               maxWidth: '430px',
+              maxHeight: '90dvh',
+              overflowY: 'auto',
               borderRadius: '24px',
-              overflow: 'hidden',
               background: 'var(--surface)',
               border: '1.5px solid rgba(16, 185, 129, 0.35)',
               boxShadow: '0 24px 60px rgba(0, 0, 0, 0.35)',
@@ -1235,17 +1359,19 @@ function MarketplaceContent() {
                     gap: '8px',
                     width: '100%',
                     minHeight: '48px',
-                    padding: '12px 18px',
+                    padding: '12px 14px',
                     borderRadius: '14px',
                     background: '#10b981',
                     color: '#04141a',
-                    fontSize: '14.5px',
+                    fontSize: '14px',
                     fontWeight: 900,
                     textDecoration: 'none',
+                    textAlign: 'center',
+                    lineHeight: 1.4,
                     boxShadow: '0 8px 20px rgba(16, 185, 129, 0.28)',
                   }}
                 >
-                  <MessageCircle size={19} />
+                  <MessageCircle size={19} style={{ flexShrink: 0 }} />
                   <span>انضم لمجتمع واتساب · Join WhatsApp Community</span>
                 </a>
 

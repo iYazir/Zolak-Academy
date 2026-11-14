@@ -312,14 +312,14 @@ test('SEED_PRODUCTS features ONLY Canva, Gemini, Microsoft, and CapCut (100% ins
   assert.equal(google12m.saleSdgPrice, 175700, 'Google AI Pro 12m price must be 175,700 SDG');
   assert.equal(google12m.durationMonths, 12);
 
-  // 3. Canva Pro EDU 1 Year -> 88,900 SDG and 1 Year (12 months)
+  // 3. Canva Pro EDU 1 Year -> 104,444 SDG (learner: 94,000 SDG) and 1 Year (12 months)
   const canva1y = SEED_PRODUCTS.find((p) => p.id === '94a6f44e-2fa1-4924-a9b0-fde046e79d90')!;
   assert.ok(canva1y);
   assert.equal(canva1y.name, 'Canva Pro EDU 1 Year');
   assert.equal(canva1y.nameAr, 'Canva Pro EDU 1 Year');
   assert.equal(canva1y.duration, 'سنة كاملة (12 شهراً)');
   assert.equal(canva1y.durationMonths, 12);
-  assert.equal(canva1y.saleSdgPrice, 88900, 'Canva Pro EDU 1 Year price must be 88,900 SDG');
+  assert.equal(canva1y.saleSdgPrice, 104444, 'Canva Pro EDU 1 Year price must be 104,444 SDG');
 
   for (const prod of SEED_PRODUCTS) {
     assert.equal(
@@ -546,7 +546,7 @@ test('Course Completion Rewards & Service Pricing (+15% uplift, idempotency, -10
 
   const geminiService = SEED_PRODUCTS.find((p) => p.id === '3c08f77c-ee98-40d1-ac21-2b11fbd297e1')!; // Gemini AI Pro 18m (285,300 -> learner: 256,770)
   const google12mService = SEED_PRODUCTS.find((p) => p.id === '672d2612-ed1c-437e-b32c-a90355e1b3e8')!; // Google AI Pro 12m (175,700 -> learner: 158,130)
-  const canvaService = SEED_PRODUCTS.find((p) => p.id === '94a6f44e-2fa1-4924-a9b0-fde046e79d90')!; // Canva Pro EDU 1 Year (88,900 -> learner: 80,010)
+  const canvaService = SEED_PRODUCTS.find((p) => p.id === '94a6f44e-2fa1-4924-a9b0-fde046e79d90')!; // Canva Pro EDU 1 Year (104,444 -> learner: 94,000)
   const officeService = SEED_PRODUCTS.find((p) => p.id === 'ab5a1693-2bae-4e65-9b80-94ca568e213d')!; // Microsoft Office (base: 150,000 -> +15%: 172,500)
 
   // 1a. Reference pricing formula test: 84,700 -> 97,405 (+15%) -> 87,665 (-10%)
@@ -582,9 +582,9 @@ test('Course Completion Rewards & Service Pricing (+15% uplift, idempotency, -10
     serviceMarkupPercent: 15,
     courseCompletionDiscountPercent: 10,
   });
-  assert.equal(canvaBreakdown.sellingSdgPrice, 88900);
-  assert.equal(canvaBreakdown.courseDiscountAmountSdg, 8890);
-  assert.equal(canvaBreakdown.courseDiscountedSdgPrice, 80010);
+  assert.equal(canvaBreakdown.sellingSdgPrice, 104444);
+  assert.equal(canvaBreakdown.courseDiscountAmountSdg, 10444);
+  assert.equal(canvaBreakdown.courseDiscountedSdgPrice, 94000);
 
   // 2. Idempotency: applying the 15% uplift again never increases the price a second time
   const upliftedOnce = applyOneTime15PercentUplift(officeService, 15);
@@ -717,15 +717,15 @@ test('Course Completion Rewards & Service Pricing (+15% uplift, idempotency, -10
   assert.equal(redeemedValidation.valid, false);
   assert.equal(redeemedValidation.reasonCode, 'already_used');
 
-  // 9. One-button "Try Now with the Course" (COURSE10) applies immediate 10% discount on Canva 1 Year (88,900 -> 80,010)
+  // 9. One-button "Try Now with the Course" (COURSE10) applies immediate 10% discount on Canva 1 Year (104,444 -> 94,000)
   const tryNowCanva = calculateCartTotals(
     [{ productId: canvaService.id, quantity: 1 }],
     productsMap,
     'COURSE10'
   );
-  assert.equal(tryNowCanva.subtotalSdg, 88900);
-  assert.equal(tryNowCanva.couponDiscountSdg, 8890);
-  assert.equal(tryNowCanva.totalSdg, 80010);
+  assert.equal(tryNowCanva.subtotalSdg, 104444);
+  assert.equal(tryNowCanva.couponDiscountSdg, 10444);
+  assert.equal(tryNowCanva.totalSdg, 94000);
 });
 
 

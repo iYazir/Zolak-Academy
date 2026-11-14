@@ -325,12 +325,12 @@ export function AcademyCatalogView({
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="ابحث عن دورة مجانية (Canva، Gemini، CapCut، Excel، English، CV)..."
+            placeholder="ابحث عن دورة مجانية أو مهارة..."
             className="w-full pr-10 pl-4 py-3 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-subtle)] text-sm font-bold text-[var(--text-primary)] focus:outline-none focus:border-[var(--brand-primary)]"
           />
         </div>
 
-        <div className="flex items-center gap-2 overflow-x-auto pb-1">
+        <div className="flex items-center flex-wrap gap-2 pb-1">
           <button
             type="button"
             onClick={() => {

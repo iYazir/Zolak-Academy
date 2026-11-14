@@ -112,7 +112,7 @@ export function OrderTrackingView({
   };
 
   return (
-    <div className="wrap" style={{ padding: '36px 24px 72px' }}>
+    <div className="wrap" style={{ paddingTop: '28px', paddingBottom: '72px' }}>
       <div className="sec-head" style={{ marginTop: 0 }}>
         <div>
           <h2>تتبع الطلبات وسجل المشتريات</h2>
@@ -400,7 +400,7 @@ export function OrderTrackingView({
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 190px), 1fr))',
                   gap: '10px',
                   marginTop: '12px',
                   alignItems: 'end',
@@ -927,7 +927,7 @@ export function AccountView({
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 160px), 1fr))',
               gap: '12px',
             }}
           >
@@ -1228,7 +1228,7 @@ export function AccountView({
                           paddingTop: '12px',
                           borderTop: '1px dashed var(--line)',
                           display: 'grid',
-                          gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
+                          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))',
                           gap: '10px',
                         }}
                       >

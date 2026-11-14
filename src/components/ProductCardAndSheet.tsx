@@ -22,7 +22,7 @@ import {
 import { useMarketplace } from '../context/MarketplaceContext';
 
 const CAPCUT_LOGO_SVG_URI =
-  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' rx='26' fill='%23000000'/><path d='M26 34 C26 28,31 24,37 24 L56 24 L56 34 L38 34 L38 46 L94 76 L94 88 L76 88 L26 60 Z' fill='%23ffffff'/><path d='M26 86 C26 92,31 96,37 96 L56 96 L56 86 L38 86 L38 74 L94 44 L94 32 L76 32 L26 60 Z' fill='%23ffffff'/><rect x='23' y='26' width='22' height='18' rx='4' fill='none' stroke='%23ffffff' stroke-width='7'/><rect x='23' y='76' width='22' height='18' rx='4' fill='none' stroke='%23ffffff' stroke-width='7'/></svg>";
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' shape-rendering='geometricPrecision' fill-rule='evenodd' clip-rule='evenodd' viewBox='0 0 512 509.659'><rect width='512' height='509.659' rx='112' fill='%23ffffff'/><path fill='%23000000' fill-rule='nonzero' d='M109.095 181.505c2.223-19.532 18.316-34.578 37.955-35.483l167.194-.001a40.612 40.612 0 0130.095 17.427 42.152 42.152 0 016.39 14.915l49.135-24.364a2.185 2.185 0 013.141 1.674v27.628l.001.096a4.571 4.571 0 01-2.837 4.229l-135.63 67.336 135.324 66.948a4.695 4.695 0 013.142 4.08v27.685a2.266 2.266 0 01-3.613 1.821c-16.12-8.162-32.464-15.854-48.462-24.18a63.503 63.503 0 01-4.282 11.225 40.813 40.813 0 01-26.098 20.135 44.994 44.994 0 01-11.221.919l-155.833.003c-3.51 0-7.04 0-10.53-.266-18.089-2.705-32.049-17.363-33.869-35.565v-26.77a5.935 5.935 0 014.08-4.879c27.791-13.732 55.521-27.587 83.353-41.258l-84.17-41.748a5.41 5.41 0 01-3.223-4.918c-.042-8.876-.185-17.792-.042-26.689zm30.975.184c-1.674 3.367-.898 7.263-1.041 10.896 30.608 15.12 60.99 30.321 91.536 45.339 30.185-14.963 60.384-29.927 90.596-44.89 0-2.714.123-5.428 0-8.162a10.203 10.203 0 00-10.096-8.734h-.106l-161.565.001a10.082 10.082 0 00-9.345 5.55h.021zm-1.041 135.406c.142 3.673-.654 7.631 1.122 11.039a10.204 10.204 0 009.284 5.405l161.667.002.081-.001c3.618 0 6.961-1.94 8.754-5.081 2.04-3.57 1.102-7.855 1.305-11.773-30.26-14.936-60.48-30.118-90.801-44.89l-91.432 45.299h.02z'/></svg>";
 
 export function ServiceBrandLogo({
   brand,
@@ -43,8 +43,8 @@ export function ServiceBrandLogo({
     bg = 'linear-gradient(135deg, #00C4CC 0%, #7D2AE8 100%)';
     border = 'transparent';
   } else if (b.includes('capcut')) {
-    bg = '#000000';
-    border = 'rgba(15, 23, 42, 0.2)';
+    bg = '#ffffff';
+    border = 'rgba(15, 23, 42, 0.12)';
   }
 
   return (
@@ -61,7 +61,7 @@ export function ServiceBrandLogo({
         overflow: 'hidden',
         flexShrink: 0,
         boxShadow: '0 4px 10px rgba(15, 23, 42, 0.08)',
-        padding: b.includes('canva') || b.includes('capcut') ? '0' : '6px',
+        padding: b.includes('canva') || b.includes('capcut') ? '0' : size <= 24 ? '3px' : '6px',
       }}
       title={brand}
     >
@@ -69,7 +69,7 @@ export function ServiceBrandLogo({
         <img
           src={CAPCUT_LOGO_SVG_URI}
           alt="CapCut"
-          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+          style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
         />
       ) : imageUrl && !imgFailed && !b.includes('canva') ? (
         <img
@@ -225,13 +225,14 @@ export function ProductCard({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            gap: '10px',
+            flexWrap: 'wrap',
+            gap: '8px',
             marginBottom: '14px',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
             <ServiceBrandLogo brand={product.brand} imageUrl={product.imageUrl} size={42} />
-            <div>
+            <div style={{ minWidth: 0 }}>
               <div
                 className="en"
                 style={{ fontSize: '11.5px', fontWeight: 800, color: 'var(--muted)' }}
@@ -244,7 +245,7 @@ export function ProductCard({
             </div>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '4px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '4px', flexShrink: 0 }}>
             {product.isBestSeller ? (
               <span
                 style={{
@@ -336,14 +337,15 @@ export function ProductCard({
             <span
               style={{
                 display: 'inline-flex',
-                alignItems: 'center',
-                gap: '5px',
+                alignItems: 'flex-start',
+                gap: '6px',
                 fontSize: '11.5px',
                 fontWeight: 900,
                 color: eligibleReward ? '#065f46' : 'var(--brand-ink)',
+                lineHeight: 1.45,
               }}
             >
-              <Gift size={14} />
+              <Gift size={14} style={{ flexShrink: 0, marginTop: '2px' }} />
               <span>
                 {eligibleReward
                   ? `كود مكافأتك جاهز (${eligibleReward.code}) — خصم ${eligibleReward.discountPercent}%`
@@ -356,7 +358,9 @@ export function ProductCard({
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              marginTop: '5px',
+              flexWrap: 'wrap',
+              gap: '6px',
+              marginTop: '6px',
               fontSize: '12px',
             }}
           >
@@ -377,6 +381,30 @@ export function ProductCard({
               {formatSdg(pricingBreakdown.courseDiscountedSdgPrice)}
             </strong>
           </div>
+        </div>
+
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '6px 14px',
+            flexWrap: 'wrap',
+            fontSize: '11.5px',
+            fontWeight: 700,
+            color: 'var(--muted)',
+            marginBottom: '12px',
+          }}
+        >
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+            <ShieldCheck size={13} style={{ color: '#0D7A5F', flexShrink: 0 }} />
+            {product.warrantyDuration?.trim().startsWith('ضمان')
+              ? product.warrantyDuration
+              : `ضمان ${product.warrantyDuration}`}
+          </span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+            <Clock size={13} style={{ color: 'var(--brand)', flexShrink: 0 }} />
+            التسليم 1–3 أيام
+          </span>
         </div>
       </div>
 
@@ -457,12 +485,12 @@ export function ProductCard({
           disabled={isOut}
           onClick={handleOneClickOrder}
           style={{
-            height: '44px',
-            padding: '0 20px',
+            minHeight: '44px',
+            padding: '10px 20px',
             borderRadius: '12px',
             fontWeight: 900,
             fontSize: '14px',
-            flexShrink: 0,
+            flex: '0 1 auto',
           }}
         >
           <span>{isOut ? 'نفد المخزون' : eligibleReward ? 'اطلب بخصم 10%' : 'اطلب الآن'}</span>
@@ -890,9 +918,9 @@ export function ProductDetailModal({
               className="btn-primary"
               disabled={isOut}
               onClick={handleOrderNow}
-              style={{ flex: 2, minWidth: '210px', minHeight: '48px', justifyContent: 'center' }}
+              style={{ flex: 2, minWidth: 'min(100%, 210px)', minHeight: '48px', padding: '10px 18px', justifyContent: 'center' }}
             >
-              <ShieldCheck size={18} />
+              <ShieldCheck size={18} style={{ flexShrink: 0 }} />
               <span>
                 {isOut
                   ? 'غير متوفر حالياً'
@@ -907,9 +935,9 @@ export function ProductDetailModal({
               className="btn-ghost"
               disabled={isOut}
               onClick={handleAddToCart}
-              style={{ flex: 1, minWidth: '140px', minHeight: '48px', justifyContent: 'center' }}
+              style={{ flex: 1, minWidth: 'min(100%, 140px)', minHeight: '48px', padding: '10px 16px', justifyContent: 'center' }}
             >
-              {addedFeedback ? <Check size={17} /> : <ShoppingCart size={17} />}
+              {addedFeedback ? <Check size={17} style={{ flexShrink: 0 }} /> : <ShoppingCart size={17} style={{ flexShrink: 0 }} />}
               <span>{addedFeedback ? 'تمت الإضافة للسلة!' : 'أضف إلى السلة'}</span>
             </button>
           </div>

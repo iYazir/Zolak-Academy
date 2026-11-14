@@ -280,9 +280,10 @@ export function CartDrawer({
                   gap: '8px',
                   marginTop: '16px',
                   alignItems: 'center',
+                  flexWrap: 'wrap',
                 }}
               >
-                <div style={{ position: 'relative', flex: 1 }}>
+                <div style={{ position: 'relative', flex: '1 1 200px', minWidth: 0 }}>
                   <input
                     type="text"
                     dir="ltr"
@@ -292,7 +293,7 @@ export function CartDrawer({
                     onChange={(e) => setCouponInput(e.target.value)}
                   />
                 </div>
-                <button type="submit" className="btn-ghost" style={{ height: '46px' }}>
+                <button type="submit" className="btn-ghost" style={{ minHeight: '46px', padding: '10px 16px' }}>
                   <Tag size={16} />
                   <span>تطبيق الكود</span>
                 </button>
@@ -700,10 +701,11 @@ export function CheckoutModal({
                   className="btn-primary"
                   style={{
                     flex: 1,
-                    minWidth: '210px',
+                    minWidth: 'min(100%, 210px)',
                     justifyContent: 'center',
                     textDecoration: 'none',
                     background: '#0D7A5F',
+                    padding: '10px 16px',
                   }}
                 >
                   <span>إرسال إشعار الدفع لواتساب ({paymentWhatsappNumber})</span>
@@ -738,7 +740,7 @@ export function CheckoutModal({
                 flexWrap: 'wrap',
               }}
             >
-              <div style={{ flex: 1, minWidth: '200px' }}>
+              <div style={{ flex: 1, minWidth: 'min(100%, 200px)' }}>
                 <span
                   style={{
                     display: 'inline-block',
@@ -828,7 +830,7 @@ export function CheckoutModal({
               <button
                 type="button"
                 className="btn-primary"
-                style={{ flex: 1, minWidth: '200px', justifyContent: 'center' }}
+                style={{ flex: 1, minWidth: 'min(100%, 200px)', padding: '10px 16px', justifyContent: 'center' }}
                 onClick={() => {
                   onOrderCompleted(completedOrder);
                   onClose();
@@ -990,7 +992,7 @@ export function CheckoutModal({
                     type="text"
                     dir="ltr"
                     className="fi"
-                    style={{ flex: 1, minWidth: '170px', height: '44px', fontSize: '14px' }}
+                    style={{ flex: '1 1 170px', minWidth: 0, height: '44px', fontSize: '14px' }}
                     placeholder="كود خصم الدورة (ZLK-RWD-...)"
                     value={rewardInput}
                     onChange={(e) => setRewardInput(e.target.value)}
@@ -998,7 +1000,7 @@ export function CheckoutModal({
                   <button
                     type="button"
                     className="btn-ghost"
-                    style={{ height: '44px', padding: '0 14px', fontSize: '13px', flexShrink: 0 }}
+                    style={{ minHeight: '44px', padding: '8px 14px', fontSize: '13px', flexShrink: 0 }}
                     onClick={handleApplyRewardOrCoupon}
                   >
                     <Tag size={14} />
@@ -1474,9 +1476,9 @@ export function CheckoutModal({
                 type="submit"
                 className="btn-primary"
                 disabled={submitting}
-                style={{ flex: 1, minWidth: '220px', minHeight: '48px', justifyContent: 'center' }}
+                style={{ flex: 1, minWidth: 'min(100%, 220px)', minHeight: '48px', padding: '10px 18px', justifyContent: 'center' }}
               >
-                <ShieldCheck size={18} />
+                <ShieldCheck size={18} style={{ flexShrink: 0 }} />
                 <span>
                   {submitting
                     ? 'جارٍ تسجيل الطلب ورفع إشعار بنكك...'
@@ -1487,7 +1489,7 @@ export function CheckoutModal({
                 type="button"
                 className="btn-ghost"
                 onClick={onClose}
-                style={{ minHeight: '48px' }}
+                style={{ minHeight: '48px', padding: '10px 18px' }}
               >
                 إلغاء
               </button>

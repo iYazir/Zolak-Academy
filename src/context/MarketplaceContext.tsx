@@ -304,7 +304,7 @@ export function MarketplaceProvider({ children }: { children: React.ReactNode })
     loadLocalJson('zolak_categories_v7', SEED_CATEGORIES)
   );
   const [rawProducts, setRawProducts] = useState<Product[]>(() => {
-    const loaded = loadLocalJson<Product[]>('zolak_products_v9', SEED_PRODUCTS);
+    const loaded = loadLocalJson<Product[]>('zolak_products_v10', SEED_PRODUCTS);
     return loaded.map((p) => applyOneTime15PercentUplift(p, 15));
   });
   const [professionalServices] = useState<ProfessionalService[]>(SEED_PROFESSIONAL_SERVICES);
@@ -389,7 +389,7 @@ export function MarketplaceProvider({ children }: { children: React.ReactNode })
   }, [categories]);
 
   useEffect(() => {
-    saveLocalJson('zolak_products_v9', rawProducts);
+    saveLocalJson('zolak_products_v10', rawProducts);
   }, [rawProducts]);
 
   useEffect(() => {

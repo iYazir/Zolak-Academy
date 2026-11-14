@@ -162,7 +162,7 @@ export function InfoAndSupportPages({ route, onNavigate }: InfoAndSupportPagesPr
   ];
 
   return (
-    <div className="wrap" style={{ padding: '32px 24px 72px', maxWidth: '1020px' }}>
+    <div className="wrap" style={{ paddingTop: '28px', paddingBottom: '72px', maxWidth: '1020px' }}>
       {/* Top Sub-navigation tabs */}
       <div
         style={{
@@ -190,8 +190,8 @@ export function InfoAndSupportPages({ route, onNavigate }: InfoAndSupportPagesPr
             type="button"
             onClick={() => onNavigate(tab.id)}
             style={{
-              height: '38px',
-              padding: '0 16px',
+              minHeight: '38px',
+              padding: '6px 14px',
               borderRadius: '10px',
               border: '1px solid',
               borderColor: route === tab.id ? 'var(--brand)' : 'var(--line)',
@@ -200,6 +200,7 @@ export function InfoAndSupportPages({ route, onNavigate }: InfoAndSupportPagesPr
               fontWeight: 700,
               fontSize: '13px',
               cursor: 'pointer',
+              lineHeight: 1.35,
             }}
           >
             {tab.label}
@@ -265,7 +266,7 @@ export function InfoAndSupportPages({ route, onNavigate }: InfoAndSupportPagesPr
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 220px), 1fr))',
               gap: '8px',
               marginBottom: '22px',
             }}
@@ -888,7 +889,7 @@ export function InfoAndSupportPages({ route, onNavigate }: InfoAndSupportPagesPr
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
               gap: '16px',
               marginTop: '24px',
             }}

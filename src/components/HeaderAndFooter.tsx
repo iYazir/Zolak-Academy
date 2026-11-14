@@ -135,8 +135,8 @@ export function Header({
                   onNavigate('home');
                 }
               }}
-              placeholder="ابحث عن خدمة أو اشتراك أو دورة..."
-              aria-label="ابحث عن خدمة أو اشتراك أو دورة..."
+              placeholder="ابحث في زولك..."
+              aria-label="ابحث عن خدمة أو اشتراك أو دورة"
             />
           </div>
 
@@ -284,7 +284,7 @@ export function Header({
 
             <button
               type="button"
-              className="icobtn lg:hidden"
+              className="icobtn zolak-mobile-menu-btn"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label={mobileMenuOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
               aria-expanded={mobileMenuOpen}
@@ -374,12 +374,16 @@ export function Header({
                 className="btn-ghost"
                 style={{
                   minHeight: '44px',
+                  padding: '8px 12px',
                   fontSize: '13px',
                   gridColumn: '1 / -1',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
+                  flexWrap: 'wrap',
                   gap: '6px',
+                  textAlign: 'center',
+                  lineHeight: 1.45,
                 }}
                 onClick={() => handleNav('contact')}
               >
@@ -682,10 +686,10 @@ export function Footer({ onNavigate }: { onNavigate: (route: ActiveRoute) => voi
         </div>
 
         <div className="fbar">
-          <div>
+          <div style={{ lineHeight: 1.6 }}>
             © {new Date().getFullYear()} زولك | تعلم واشترك بضغطة واحدة. · سياسة استرداد خلال 7 أيام فقط
           </div>
-          <div className="pay-ico">
+          <div className="pay-ico" style={{ lineHeight: 1.4 }}>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
               <ShieldCheck size={13} />
               <span>ضمان 7 أيام</span>
